@@ -9,7 +9,7 @@ export const ar: Dictionary = {
     tabs: { dhtControl: 'DHT Control', formule: 'التركيبة', avis: 'الآراء', faq: 'الأسئلة الشائعة' },
     commander: 'اطلب الآن',
   },
-  promoBar: { text: 'علاج 3 أشهر · اشترِ 2 واحصل على 1 مجانًا' },
+  promoBar: { text: 'توصيل مجاني في جميع أنحاء المغرب' },
   hero: {
     rating: '+ 276 رجل راضٍ',
     chooseCure: 'اختر علاجك',
@@ -17,7 +17,7 @@ export const ar: Dictionary = {
     commander: 'اطلب الآن',
     shipping: 'توصيل مجاني في جميع أنحاء المغرب',
     payment: 'الدفع عند الاستلام',
-    from: 'ابتداءً من',
+    heroOffer: 'علاج 3 أشهر: اشترِ 2 واحصل على 1 مجانًا',
     problem: 'تساقط الشعر؟',
     delay: 'التوصيل خلال 24 إلى 48 ساعة عمل، حسب المدينة',
     insteadOf: 'بدلاً من',

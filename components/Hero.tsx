@@ -40,8 +40,8 @@ export default function Hero() {
           </h1>
           <p className="mt-4 text-base sm:text-lg font-medium text-balance">{dict.hero.desktop.description}</p>
           <div className="mt-5 flex flex-col items-center lg:items-start">
-            <span className="text-sm font-medium">{dict.hero.from}</span>
-            <Price offerId="offre-1" price={175} insteadOf={dict.hero.insteadOf} className="text-4xl text-blue-bright" />
+            <span className="text-sm font-medium">{dict.hero.heroOffer}</span>
+            <Price offerId="offre-2" price={349} insteadOf={dict.hero.insteadOf} className="text-4xl text-blue-bright" />
           </div>
           <a href="#offres" className="btn-primary hidden lg:inline-block mt-7 !py-4 !px-10">
             {dict.hero.chooseCure}

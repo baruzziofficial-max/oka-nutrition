@@ -2,7 +2,7 @@
 
 import { useLocale } from '@/context/LocaleContext';
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ inBar = false }: { inBar?: boolean }) {
   const { dict } = useLocale();
   const phoneNumber = '212663822682';
   const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
@@ -14,7 +14,9 @@ export default function WhatsAppButton() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] lg:bottom-6 end-6 z-40 bg-green-500 text-white rounded-full p-3 shadow-lg flex items-center justify-center"
+      className={`bg-green-500 text-white rounded-full items-center justify-center ${
+        inBar ? 'flex shrink-0 w-12 h-12' : 'hidden lg:flex fixed bottom-6 end-6 z-40 p-3 shadow-lg'
+      }`}
       aria-label="Contactez-nous sur WhatsApp"
     >
       <svg

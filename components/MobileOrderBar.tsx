@@ -2,6 +2,7 @@
 
 import { useOrder } from '@/context/OrderContext';
 import { useLocale } from '@/context/LocaleContext';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function MobileOrderBar() {
   const { isOpen, openModal } = useOrder();
@@ -16,9 +17,12 @@ export default function MobileOrderBar() {
         <p className="mb-1.5 text-center text-xs font-semibold text-blue-dark">
           {arabic ? 'توصيل مجاني • الدفع عند الاستلام' : 'Livraison gratuite • Paiement à réception'}
         </p>
-        <button type="button" className="btn-primary w-full min-h-12 py-3" onClick={() => openModal()}>
-          {arabic ? 'اختر العرض المناسب لك' : 'Choisir ma cure'}
-        </button>
+        <div className="flex items-center gap-3">
+          <button type="button" className="btn-primary flex-1 min-h-12 py-3" onClick={() => openModal()}>
+            {arabic ? 'اختر العرض المناسب لك' : 'Choisir ma cure'}
+          </button>
+          <WhatsAppButton inBar />
+        </div>
       </div>
     </>
   );

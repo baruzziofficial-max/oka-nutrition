@@ -9,7 +9,7 @@ export const fr: Dictionary = {
     tabs: { dhtControl: 'DHT Control', formule: 'Formule', avis: 'Avis', faq: 'FAQ' },
     commander: 'Commander',
   },
-  promoBar: { text: 'Cure 3 mois : 2 achetés + 1 offert' },
+  promoBar: { text: 'Livraison gratuite partout au Maroc' },
   hero: {
     rating: '+ de 276 hommes satisfaits',
     chooseCure: 'Choisis ta cure',
@@ -17,7 +17,7 @@ export const fr: Dictionary = {
     commander: 'Commander',
     shipping: 'Livraison gratuite partout au Maroc',
     payment: 'Paiement à la réception',
-    from: 'À partir de',
+    heroOffer: 'Cure 3 mois : 2 achetés + 1 offert',
     problem: 'Chute de cheveux ?',
     delay: 'Livré en 24 à 48 h ouvrées, selon la ville',
     insteadOf: 'au lieu de',

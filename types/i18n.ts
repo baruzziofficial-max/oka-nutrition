@@ -14,7 +14,7 @@ export type Dictionary = {
     commander: string;
     shipping: string;
     payment: string;
-    from: string;
+    heroOffer: string;
     problem: string;
     delay: string;
     insteadOf: string;
