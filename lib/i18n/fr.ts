@@ -28,6 +28,7 @@ export const fr: Dictionary = {
       detail1: '1 flacon',
       order: 'Commander',
       choose: 'Durée de la cure',
+      gift: '1 offert',
     },
     routineHeading: 'Donne-lui 3 mois.',
     heroOffer: 'Cure 3 mois : 2 achetés + 1 offert',

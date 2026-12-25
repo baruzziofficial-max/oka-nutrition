@@ -3,8 +3,7 @@
 import dynamic from 'next/dynamic';
 import PromoBar from '@/components/PromoBar';
 import Header from '@/components/Header';
-import Hero from '@/components/Hero';
-import ProductPanel from '@/components/ProductPanel';
+import PromoStory from '@/components/PromoStory';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import TikTokPixel from '@/components/TikTokPixel';
 import MobileOrderBar from '@/components/MobileOrderBar';
@@ -26,8 +25,7 @@ export default function HomePage() {
       <PromoBar />
       <Header />
       <main>
-        <Hero />
-        <ProductPanel />
+        <PromoStory />
         <Benefits />
         <Formula />
         <Routine />

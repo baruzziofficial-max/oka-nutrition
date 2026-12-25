@@ -14,7 +14,7 @@ export type Dictionary = {
     commander: string;
     shipping: string;
     payment: string;
-    product: { name: string; type: string; months3: string; months1: string; detail3: string; detail1: string; order: string; choose: string };
+    product: { name: string; type: string; months3: string; months1: string; detail3: string; detail1: string; order: string; choose: string; gift: string };
     routineHeading: string;
     heroOffer: string;
     formulaSummary: string;

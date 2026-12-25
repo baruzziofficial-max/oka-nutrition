@@ -114,8 +114,19 @@ section[id] {
 .font-display { font-family: var(--font-league), 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.005em; text-wrap: balance; }
 .font-arabic .font-display { font-family: var(--font-cairo), sans-serif; font-weight: 800; line-height: 1.25; letter-spacing: 0; font-size: 0.5em; }
 
-/* Flacon de l'accueil : il flotte, et se redresse au défilement (--turn va de 0 à 1). */
-.hero-bottle { transform: translate3d(0, calc(var(--turn, 0) * 4%), 0) rotate(calc(var(--side, 1) * (-34deg + var(--turn, 0) * 34deg))); will-change: transform; }
-.hero-bottle > img { animation: hero-float 6s ease-in-out infinite alternate; }
-@keyframes hero-float { from { transform: translateY(-1.2%) rotate(-1.2deg); } to { transform: translateY(1.2%) rotate(1.2deg); } }
-@media (prefers-reduced-motion: reduce) { .hero-bottle > img { animation: none; } }
+/* Le 3e flacon : il part de l'accueil et se pose entre les 2 autres. Le trajet est calculé dans PromoStory. */
+.gift-bottle { transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, -34deg)) scale(var(--s, 1)); will-change: transform; }
+[dir='rtl'] .gift-bottle { --r: 34deg; }
+.gift-bottle > img { animation: gift-float 6s ease-in-out infinite alternate; }
+@keyframes gift-float {
+  from { transform: translateY(calc(var(--idle, 1) * -1.2%)) rotate(calc(var(--idle, 1) * -1.2deg)); }
+  to { transform: translateY(calc(var(--idle, 1) * 1.2%)) rotate(calc(var(--idle, 1) * 1.2deg)); }
+}
+.gift-shadow, .gift-badge { opacity: 0; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.gift-badge { transform: scale(0.7); }
+.promo-story[data-landed='true'] .gift-shadow { opacity: 1; }
+.promo-story[data-landed='true'] .gift-badge[data-on='true'] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gift-bottle > img { animation: none; }
+  .gift-shadow, .gift-badge { transition: none; }
+}

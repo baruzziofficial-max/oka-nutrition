@@ -28,6 +28,7 @@ export const ar: Dictionary = {
       detail1: 'عبوة واحدة',
       order: 'اطلب الآن',
       choose: 'مدة العلاج',
+      gift: '1 مجانًا',
     },
     routineHeading: 'امنحه 3 أشهر.',
     heroOffer: 'علاج 3 أشهر: اشترِ 2 واحصل على 1 مجانًا',
