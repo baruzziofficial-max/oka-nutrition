@@ -8,7 +8,7 @@
 }
 
 body {
-  background-color: var(--color-blue-light);
+  background-color: var(--color-white);
   color: var(--color-blue-dark);
 }
 
@@ -45,7 +45,7 @@ body {
   color: white;
   font-weight: 600;
   padding: 0.75rem 2rem;
-  border-radius: 9999px;
+  border-radius: 0.625rem;
   transition: background-color 0.2s ease;
 }
 .btn-primary:hover {
@@ -58,11 +58,11 @@ body {
 }
 
 .btn-outline {
-  border: 2px solid var(--color-blue-bright);
+  border: 1px solid var(--color-blue-bright);
   color: var(--color-blue-bright);
   font-weight: 600;
   padding: 0.75rem 2rem;
-  border-radius: 9999px;
+  border-radius: 0.625rem;
   transition: all 0.3s ease;
 }
 .btn-outline:hover {
