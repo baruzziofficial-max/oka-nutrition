@@ -1,40 +1,28 @@
-﻿'use client';
+'use client';
 
 import Image from 'next/image';
+import Price from '@/components/Price';
+import { OFFER_IMAGES } from '@/lib/offers';
 import { useOrder } from '@/context/OrderContext';
 import { useLocale } from '@/context/LocaleContext';
 
 export default function FinalCTA() {
   const { openModal } = useOrder();
-  const { dict, locale } = useLocale();
-  const suffix = locale === 'ar' ? '-ar' : '';
+  const { dict } = useLocale();
 
   return (
-    <section className="py-10 md:py-28 bg-blue-light text-center">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto bg-white border-2 border-blue-bright/40 rounded-2xl shadow-lg px-6 py-8 md:px-12 md:py-12">
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-blue-dark">
-            {dict.finalCta.heading} <span className="text-blue-bright">{dict.finalCta.price}</span>
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-            {dict.finalCta.body}
-          </p>
-
-          <div className="mt-6 relative w-full aspect-[4/5] max-w-[220px] mx-auto rounded-xl overflow-hidden border border-blue-bright/20">
-            <Image
-              src={`/images/offre-2${suffix}.jpg`}
-              alt={dict.finalCta.heading}
-              fill
-              className="object-contain"
-            />
-          </div>
-
-          <button
-            onClick={() => openModal()}
-            className="btn-primary mt-8 animate-pulse-blue"
-          >
+    <section className="bg-blue-light text-blue-dark px-4 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl bg-blue-bright text-white rounded-3xl overflow-hidden grid md:grid-cols-2">
+        <div className="p-7 md:p-14 flex flex-col justify-center items-start">
+          <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight text-balance">{dict.finalCta.heading}</h2>
+          <p className="mt-3 mb-5 text-base md:text-lg">{dict.finalCta.body}</p>
+          <Price offerId="offre-2" price={349} insteadOf={dict.hero.insteadOf} className="text-5xl" oldClassName="text-white" />
+          <button type="button" onClick={() => openModal()} className="mt-7 min-h-13 px-9 rounded-full bg-blue-light text-blue-dark font-semibold hover:bg-white transition">
             {dict.finalCta.cta}
           </button>
+        </div>
+        <div className="relative aspect-[10/9] md:aspect-auto md:min-h-[26rem]">
+          <Image src={OFFER_IMAGES['offre-2']} alt="" fill sizes="(max-width: 767px) 92vw, 576px" className="object-cover" />
         </div>
       </div>
     </section>

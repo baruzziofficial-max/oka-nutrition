@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Image from 'next/image';
 import { useLocale } from '@/context/LocaleContext';
@@ -9,38 +9,37 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      style={{ backgroundColor: '#0E1C4D' }}
-      className="text-white pt-6 pb-3 md:pt-8 md:pb-4 border-t border-white/10"
+      className="bg-blue-light text-blue-dark pt-10 pb-4 border-t border-[#0b1b5c]/10"
     >
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+      <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Logo & Description */}
         <div>
           <Image
-            src="/images/logo-new.png"
+            src="/images/logo-marine.png"
             alt="OKA Nutrition"
-            width={110}
-            height={110}
-            className="h-35 w-auto object-contain"
+            width={398}
+            height={280}
+            className="h-20 w-auto"
           />
 
-          <p className="mt-4 text-blue-light/80 text-sm leading-relaxed max-w-xs">
+          <p className="mt-4 text-blue-dark text-sm leading-relaxed max-w-xs">
             {dict.footer.description}
           </p>
         </div>
 
         {/* Useful Links */}
         <div>
-          <h4 className="text-xs font-bold uppercase tracking-widest text-white/90">
+          <h4 className="text-base font-bold">
             {dict.footer.usefulLinks}
           </h4>
 
-          <div className="w-8 h-0.5 bg-blue-bright rounded-full mt-2 mb-4" />
+          <div className="h-3" />
 
           <ul className="space-y-3 text-sm">
             <li>
               <a
                 href="#offres"
-                className="text-blue-light/80 hover:text-white transition"
+                className="text-blue-dark hover:text-blue-bright transition"
               >
                 {dict.footer.offresLink}
               </a>
@@ -49,7 +48,7 @@ export default function Footer() {
             <li>
               <a
                 href="#avis"
-                className="text-blue-light/80 hover:text-white transition"
+                className="text-blue-dark hover:text-blue-bright transition"
               >
                 {dict.footer.avisLink}
               </a>
@@ -58,7 +57,7 @@ export default function Footer() {
             <li>
               <a
                 href="#faq"
-                className="text-blue-light/80 hover:text-white transition"
+                className="text-blue-dark hover:text-blue-bright transition"
               >
                 {dict.footer.faqLink}
               </a>
@@ -68,27 +67,24 @@ export default function Footer() {
 
         {/* Follow Us */}
         <div>
-          <h4 className="text-xs font-bold uppercase tracking-widest text-white/90">
+          <h4 className="text-base font-bold">
             {dict.footer.followUs}
           </h4>
 
-          <div className="w-8 h-0.5 bg-blue-bright rounded-full mt-2 mb-4" />
+          <div className="h-3" />
 
           {/* Instagram */}
           <a
             href="https://www.instagram.com/okanutrition"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 text-blue-light/80 hover:text-white transition group"
+            className="flex w-fit items-center gap-3 text-blue-dark hover:text-blue-bright transition group"
           >
-            <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-blue-bright transition shrink-0">
-              <svg
-                className="w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            <span className="w-9 h-9 rounded-full bg-blue-bright text-white flex items-center justify-center shrink-0">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="5" />
+                <circle cx="12" cy="12" r="3.5" />
+                <path d="M16.5 7.5h.01" strokeLinecap="round" />
               </svg>
             </span>
 
@@ -98,9 +94,9 @@ export default function Footer() {
           {/* Phone */}
           <a
             href="tel:+212663822682"
-            className="mt-4 inline-flex items-center gap-3 text-blue-light/80 hover:text-white transition group"
+            className="mt-3 flex w-fit items-center gap-3 text-blue-dark hover:text-blue-bright transition group"
           >
-            <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-blue-bright transition shrink-0">
+            <span className="w-9 h-9 rounded-full bg-blue-bright text-white flex items-center justify-center shrink-0">
               <svg
                 className="w-4 h-4"
                 fill="currentColor"
@@ -111,14 +107,14 @@ export default function Footer() {
               </svg>
             </span>
 
-            066 382 2682
+            <span dir="ltr">066 382 2682</span>
           </a>
         </div>
       </div>
 
       {/* Copyright */}
       <div className="container mx-auto px-4">
-        <div className="border-t border-white/10 mt-3 pt-3 md:mt-4 md:pt-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-blue-light/60 text-center">
+        <div className="border-t border-[#0b1b5c]/10 mt-6 pt-3 md:mt-4 md:pt-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-[#0b1b5c]/80 text-center">
           <span>
             © {new Date().getFullYear()} OKA Nutrition.{' '}
             {dict.footer.copyright}

@@ -1,52 +1,28 @@
-﻿'use client';
+'use client';
 
 import Image from 'next/image';
 import { useLocale } from '@/context/LocaleContext';
 
-export default function Benefits() {
-  const { dict, locale } = useLocale();
-  const suffix = locale === 'ar' ? '-ar' : '';
+const images = ['/images/icon-benefit-1.jpg', '/images/icon-benefit-2.jpg', '/images/icon-benefit-3.jpg'];
 
-  const images = [
-    `/images/icon-benefit-1${suffix}.jpg`,
-    `/images/icon-benefit-2${suffix}.jpg`,
-    `/images/icon-benefit-3${suffix}.jpg`,
-  ];
+export default function Benefits() {
+  const { dict } = useLocale();
 
   return (
-    <section className="bg-white py-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-blue-dark">
-            {dict.benefits.heading}
-          </h2>
-          <div className="divider-blue mt-4" />
-        </div>
+    <section className="bg-white text-blue-dark py-14 md:py-20">
+      <div className="mx-auto max-w-6xl px-4">
+        <h2 className="font-heading text-3xl md:text-5xl font-bold text-balance">{dict.benefits.heading}</h2>
 
-        <div className="flex sm:grid sm:grid-cols-3 gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-auto sm:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div className="mt-8 grid md:grid-cols-3 gap-8">
           {dict.benefits.items.map((b, idx) => (
-            <div
-              key={b.label}
-              className="card-premium text-center flex flex-col items-center shrink-0 w-[85%] sm:w-auto snap-center"
-            >
-              <div className="relative w-full aspect-square rounded-xl overflow-hidden">
-                <Image
-                  src={images[idx]}
-                  alt={b.label}
-                  fill
-                  sizes="(max-width: 639px) 85vw, 33vw"
-                  className="object-cover"
-                />
+            <div key={b.label}>
+              {/* Le haut des photos contient un titre incrusté : on le rogne. */}
+              <div className="relative aspect-[3/2] rounded-3xl overflow-hidden">
+                <Image src={images[idx]} alt="" fill sizes="(max-width: 767px) 92vw, 33vw" className="object-cover object-bottom" />
               </div>
-              <h3 className="mt-4 font-bold text-blue-dark">{b.label}</h3>
-              <p className="mt-2 text-sm text-gray-600">{b.desc}</p>
+              <h3 className="mt-4 font-heading text-xl font-bold">{b.label}</h3>
+              <p className="mt-1 text-base">{b.desc}</p>
             </div>
-          ))}
-        </div>
-
-        <div className="flex sm:hidden items-center justify-center gap-1.5 mt-4">
-          {dict.benefits.items.map((b) => (
-            <span key={b.label} className="w-1.5 h-1.5 rounded-full bg-blue-bright/30" />
           ))}
         </div>
       </div>

@@ -1,4 +1,4 @@
-﻿import { Dictionary } from '@/types/i18n';
+import { Dictionary } from '@/types/i18n';
 
 export const fr: Dictionary = {
   meta: {
@@ -9,22 +9,25 @@ export const fr: Dictionary = {
     tabs: { dhtControl: 'DHT Control', formule: 'Formule', avis: 'Avis', faq: 'FAQ' },
     commander: 'Commander',
   },
-  promoBar: { text: 'CURE 3 MOIS · 2 ACHETÉS + 1 OFFERT' },
+  promoBar: { text: 'Cure 3 mois : 2 achetés + 1 offert' },
   hero: {
     rating: '+ de 276 hommes satisfaits',
-    chooseCure: 'Choisissez votre cure',
+    chooseCure: 'Choisis ta cure',
     seeFormula: 'Voir la formule',
     commander: 'Commander',
     shipping: 'Livraison gratuite partout au Maroc',
     payment: 'Paiement à la réception',
+    from: 'À partir de',
+    insteadOf: 'au lieu de',
+    savings: 'Tu économises 248 DH',
     packs: {
-      offre2: { title: 'Cure recommandée', badge: '1 mois offert', description: '3 flacons 2+1' },
-      offre1: { title: 'Cure 1 mois', badge: '', description: '1 flacon — 1 mois' },
+      offre2: { title: 'Cure recommandée', badge: '1 mois offert', description: '3 flacons : 2 achetés + 1 offert' },
+      offre1: { title: 'Cure 1 mois', badge: '', description: '1 flacon, 60 gélules' },
     },
     desktop: {
-      headline1: 'Des cheveux plus forts.',
-      headline2: 'Une routine plus ciblée.',
-      description: 'DHT Control – La formule complète pour lutter contre la chute et renforcer vos cheveux.',
+      headline1: 'Garde une longueur',
+      headline2: 'd’avance.',
+      description: 'DHT Control. La formule capillaire pour homme.',
       originalPrice: '199 DH',
       oneMonthLabel: 'Cure 1 mois dès',
       threeMonthLabel: 'Cure 3 mois à',
@@ -46,6 +49,15 @@ export const fr: Dictionary = {
     body: 'Chaque actif a été sélectionné pour jouer un rôle complémentaire dans le maintien de cheveux forts et en bonne santé.',
     tags: 'DHT · Force · Densité · Épaisseur · Protection',
     ingredients: 'Avec notamment Saw Palmetto, L-Cystéine, L-Méthionine, Zinc, Sélénium et Vitamine D3.',
+    perServing: 'Par 2 gélules',
+    composition: [
+      { name: 'Saw Palmetto', amount: '300 mg' },
+      { name: 'L-Méthionine', amount: '150 mg' },
+      { name: 'L-Cystéine', amount: '150 mg' },
+      { name: 'Zinc (glycinate)', amount: '15 mg' },
+      { name: 'Vitamine D3', amount: '200 UI' },
+      { name: 'Sélénium', amount: '55 µg' },
+    ],
   },
   offers: {
     ratingBadge: '+ de 276 hommes satisfaits',
@@ -57,7 +69,7 @@ export const fr: Dictionary = {
     ctaOutline: 'Voir la formule',
   },
   productOffers: {
-    heading: 'Choisissez votre cure',
+    heading: 'Choisis ta cure',
     offre2: { title: 'Cure recommandée', badge: '⭐ Meilleure valeur  1 mois offert', description: '3 flacons  2 achetés + 1 offert' },
     offre1: { title: 'Cure 1 mois', badge: '🌟 Populaire', description: '1 flacon cure 1 mois' },
     cta: 'Commander maintenant',
@@ -68,6 +80,7 @@ export const fr: Dictionary = {
     after: 'APRÈS',
     caption: "Résultats constatés après 3 mois d'utilisation",
     efficacyLabel: "d'efficacité constatée",
+    note: 'Les résultats peuvent varier d’une personne à l’autre.',
     testimonial: {
       text: "Après 6 mois avec DHT Control, la différence est vraiment visible. Ma zone frontale s'est densifiée et je reçois plein de compliments sur mes cheveux.",
       name: 'Amine K., 34 ans',
@@ -96,35 +109,35 @@ export const fr: Dictionary = {
       { q: 'Comment prendre DHT Control ?', a: 'Prendre 2 gélules par jour, de préférence le matin avec un verre d’eau, idéalement au cours d’un repas. Un flacon de 60 gélules correspond à 1 mois d’utilisation.' },
       { q: 'Au bout de combien de temps peut-on constater des résultats ?', a: 'Le cycle du cheveu demande du temps et les résultats peuvent varier d’une personne à l’autre. Une utilisation régulière sur plusieurs semaines est recommandée, avec une cure de 3 mois pour évaluer pleinement la routine.' },
       { q: 'Combien de temps dure une cure ?', a: 'Un flacon correspond à 1 mois de cure. Pour une routine complète, nous recommandons généralement une cure de 3 mois.' },
-      { q: 'Y a-t-il des précautions d’emploi ?', a: 'DHT Control est un complément alimentaire destiné aux adultes. Respectez la dose quotidienne recommandée. En cas de traitement médical, de problème de santé ou de doute, demandez conseil à un professionnel de santé avant utilisation.' },
+      { q: 'Y a-t-il des précautions d’emploi ?', a: 'DHT Control est un complément alimentaire destiné aux adultes. Respecte la dose quotidienne recommandée. En cas de traitement médical, de problème de santé ou de doute, demande conseil à un professionnel de santé avant utilisation.' },
       { q: 'Quels sont les délais de livraison ?', a: 'Les commandes sont généralement livrées sous 24 à 48 heures ouvrées, selon la ville. La livraison est gratuite partout au Maroc.' },
-      { q: 'Comment s’effectue le paiement ?', a: 'Le paiement s’effectue simplement à la réception de votre commande ou par virement bancaire.' },
+      { q: 'Comment s’effectue le paiement ?', a: 'Le paiement s’effectue simplement à la réception de ta commande ou par virement bancaire.' },
     ],
   },
   finalCta: {
-    heading: 'Cure 3 mois à seulement',
+    heading: '3 mois pour tes cheveux.',
     price: '349 DH',
-    body: "Profitez de l'offre 2 achetés + 1 offert et retrouvez des cheveux plus forts dès maintenant.",
+    body: '2 flacons achetés, le 3e offert.',
     cta: 'Commander maintenant',
   },
   footer: {
-    description: 'Complément alimentaire 100% naturel pour la santé de vos cheveux. Livraison gratuite au Maroc.',
+    description: 'Complément alimentaire 100% naturel pour la santé de tes cheveux. Livraison gratuite au Maroc.',
     usefulLinks: 'Liens utiles',
     offresLink: 'Nos offres',
     avisLink: 'Avis',
     faqLink: 'FAQ',
-    followUs: 'Suivez-nous',
+    followUs: 'Suis-nous',
     instagram: 'Instagram',
     copyright: 'Tous droits réservés.',
   },
   orderModal: {
-    chooseOffer: 'Choisissez votre offre',
-    deliveryInfo: 'Vos informations de livraison',
+    chooseOffer: 'Choisis ton offre',
+    deliveryInfo: 'Tes informations de livraison',
     offre1: { title: 'Découverte', badge: '🌟 Populaire', description: '1 flacon – cure 1 mois' },
     offre2: { title: 'Cure recommandée', badge: '⭐ Meilleure valeur', description: '2 flacons achetés + 1 offert' },
     commander: 'Commander',
     fullName: 'Nom complet',
-    fullNamePlaceholder: 'Votre nom et prénom',
+    fullNamePlaceholder: 'Ton nom et prénom',
     phone: 'Numéro de téléphone',
     phonePlaceholder: '06 12 34 56 78',
     city: 'Ville',
@@ -138,9 +151,9 @@ export const fr: Dictionary = {
     confirmWhatsapp: 'Confirmer avec message WhatsApp',
     skipWhatsapp: 'Confirmer sans message WhatsApp',
     orderReceivedTitle: 'Commande reçue ✅',
-    orderReceivedMessage: 'Merci ! Nous avons bien reçu votre commande. Notre équipe vous contactera bientôt pour confirmer la livraison.',
+    orderReceivedMessage: 'Merci ! Nous avons bien reçu ta commande. Notre équipe te contactera bientôt pour confirmer la livraison.',
     close: 'Fermer',
-    selectPrompt: 'Choisissez une offre pour renseigner vos informations de livraison.',
+    selectPrompt: 'Choisis une offre pour renseigner tes informations de livraison.',
     whatsappMessage: (quantity, price, name, phone, city, address) => {
       const productLine = quantity === 3
         ? '🧴 Cure recommandée / 3 flacons (2+1 offert)'

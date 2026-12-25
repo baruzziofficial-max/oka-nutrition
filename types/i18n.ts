@@ -1,4 +1,4 @@
-﻿export type Locale = 'fr' | 'ar';
+export type Locale = 'fr' | 'ar';
 
 export type Dictionary = {
   meta: { title: string; description: string };
@@ -14,6 +14,9 @@ export type Dictionary = {
     commander: string;
     shipping: string;
     payment: string;
+    from: string;
+    insteadOf: string;
+    savings: string;
     packs: {
       offre2: { title: string; badge: string; description: string };
       offre1: { title: string; badge: string; description: string };
@@ -39,6 +42,8 @@ export type Dictionary = {
     body: string;
     tags: string;
     ingredients: string;
+    perServing: string;
+    composition: { name: string; amount: string }[];
   };
   offers: {
     ratingBadge: string;
@@ -61,6 +66,7 @@ export type Dictionary = {
     after: string;
     caption: string;
     efficacyLabel: string;
+    note: string;
     testimonial: { text: string; name: string };
     stats: { label: string; value: string }[];
   };

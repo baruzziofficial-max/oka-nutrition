@@ -1,4 +1,4 @@
-﻿import { Dictionary } from '@/types/i18n';
+import { Dictionary } from '@/types/i18n';
 
 export const ar: Dictionary = {
   meta: {
@@ -17,6 +17,9 @@ export const ar: Dictionary = {
     commander: 'اطلب الآن',
     shipping: 'توصيل مجاني في جميع أنحاء المغرب',
     payment: 'الدفع عند الاستلام',
+    from: 'ابتداءً من',
+    insteadOf: 'بدلاً من',
+    savings: 'توفر 248 درهم',
     packs: {
       offre2: { title: 'العلاج الموصى به', badge: 'شهر مجاني', description: '3 عبوات 2+1' },
       offre1: { title: 'علاج شهر واحد', badge: '', description: 'عبوة واحدة — شهر' },
@@ -46,6 +49,15 @@ export const ar: Dictionary = {
     body: 'تم اختيار كل مكون ليؤدي دورًا مكملاً في الحفاظ على شعر قوي وصحي.',
     tags: 'DHT · القوة · الكثافة · السماكة · الحماية',
     ingredients: 'تحتوي على Saw Palmetto، L-Cystéine، L-Méthionine، الزنك، السيلينيوم وفيتامين D3.',
+    perServing: 'لكل كبسولتين',
+    composition: [
+      { name: 'Saw Palmetto', amount: '300 mg' },
+      { name: 'L-Méthionine', amount: '150 mg' },
+      { name: 'L-Cystéine', amount: '150 mg' },
+      { name: 'الزنك', amount: '15 mg' },
+      { name: 'فيتامين D3', amount: '200 UI' },
+      { name: 'السيلينيوم', amount: '55 µg' },
+    ],
   },
   offers: {
     ratingBadge: '+ 276 رجل راضٍ',
@@ -68,6 +80,7 @@ export const ar: Dictionary = {
     after: 'بعد',
     caption: 'نتائج ملحوظة بعد 3 أشهر من الاستخدام',
     efficacyLabel: 'نسبة الفعالية الملحوظة',
+    note: 'قد تختلف النتائج من شخص لآخر.',
     testimonial: {
       text: 'بعد 6  أشهر من استخدام DHT Control، الفرق واضح جدًا. منطقة مقدمة الرأس أصبحت أكثف وأتلقى الكثير من الإطراءات على شعري.',
       name: 'أمين ك.، 34 سنة',
@@ -102,7 +115,7 @@ export const ar: Dictionary = {
     ],
   },
   finalCta: {
-    heading: 'علاج 3 أشهر بسعر',
+    heading: 'علاج 3 أشهر',
     price: '349 درهم',
     body: 'استفد من عرض اشترِ 2 واحصل على 1 مجانًا واستعد شعرًا أقوى من الآن.',
     cta: 'اطلب الآن',

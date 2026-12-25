@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --color-blue-light: #f0f7ff;
+  --color-blue-light: #f3ecdf;
   --color-white: #ffffff;
-  --color-blue-bright: #4a90d9;
-  --color-blue-dark: #1a2332;
+  --color-blue-bright: #1a4bff;
+  --color-blue-dark: #0b1b5c;
 }
 
 body {
@@ -22,9 +22,9 @@ body {
 }
 
 @keyframes pulse-blue {
-  0% { box-shadow: 0 0 0 0 rgba(74,144,217,0.6); }
-  70% { box-shadow: 0 0 0 15px rgba(74,144,217,0); }
-  100% { box-shadow: 0 0 0 0 rgba(74,144,217,0); }
+  0% { box-shadow: 0 0 0 0 rgba(26,75,255,0.45); }
+  70% { box-shadow: 0 0 0 15px rgba(26,75,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(26,75,255,0); }
 }
 .animate-pulse-blue {
   animation: pulse-blue 2s infinite;
@@ -46,12 +46,15 @@ body {
   font-weight: 600;
   padding: 0.75rem 2rem;
   border-radius: 9999px;
-  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease;
 }
 .btn-primary:hover {
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-  transform: scale(1.05);
+  background-color: var(--color-blue-dark);
+}
+.btn-primary:focus-visible,
+.btn-outline:focus-visible {
+  outline: 3px solid var(--color-blue-dark);
+  outline-offset: 3px;
 }
 
 .btn-outline {
@@ -101,7 +104,8 @@ section[id] {
   .text-blue-light { color: var(--color-blue-light); }
   .border-blue-light { border-color: var(--color-blue-light); }
 }
-.font-heading { font-family: var(--font-playfair), Georgia, serif; }
+.font-heading { font-family: var(--font-poppins), system-ui, sans-serif; letter-spacing: -0.03em; }
+.font-arabic .font-heading { letter-spacing: 0; }
 .font-arabic,
 .font-arabic .font-heading {
   font-family: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;

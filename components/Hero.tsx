@@ -1,195 +1,102 @@
 'use client';
 
 import Image from 'next/image';
+import Price from '@/components/Price';
+import { OFFER_IMAGES } from '@/lib/offers';
 import { useOrder, type Offer } from '@/context/OrderContext';
 import { useLocale } from '@/context/LocaleContext';
 
 export default function Hero() {
   const { openModal } = useOrder();
-  const { dict, locale } = useLocale();
-  const suffix = locale === 'ar' ? '-ar' : '';
+  const { dict } = useLocale();
 
-  const heroOffre2: Offer & { isBestValue?: boolean } = {
-    id: 'offre-2',
-    title: dict.hero.packs.offre2.title,
-    price: 349,
-    badge: dict.hero.packs.offre2.badge,
-    description: dict.hero.packs.offre2.description,
-    image: `/images/offre-2${suffix}.jpg`,
-    isBestValue: true,
-  };
-
-  const heroOffre1: Offer & { isBestValue?: boolean } = {
-    id: 'offre-1',
-    title: dict.hero.packs.offre1.title,
-    price: 175,
-    badge: dict.hero.packs.offre1.badge,
-    description: dict.hero.packs.offre1.description,
-    image: `/images/offre-1${suffix}.jpg`,
-  };
-
-  const packs: (Offer & { isBestValue?: boolean })[] =
-    locale === 'ar' ? [heroOffre1, heroOffre2] : [heroOffre2, heroOffre1];
-
-  const HairIcon = () => (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M12 2C9 6 7 9 7 13a5 5 0 0 0 10 0c0-2-1-3.5-2-5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 13c0 3-1 6-2 8.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  const packs: Offer[] = [
+    {
+      id: 'offre-2',
+      title: dict.hero.packs.offre2.title,
+      price: 349,
+      badge: dict.hero.packs.offre2.badge,
+      description: dict.hero.packs.offre2.description,
+      image: OFFER_IMAGES['offre-2'],
+    },
+    {
+      id: 'offre-1',
+      title: dict.hero.packs.offre1.title,
+      price: 175,
+      badge: dict.hero.packs.offre1.badge,
+      description: dict.hero.packs.offre1.description,
+      image: OFFER_IMAGES['offre-1'],
+    },
+  ];
 
   return (
-    <section id="dht-control" className="relative bg-blue-light overflow-hidden">
-      <div className="hidden lg:grid lg:grid-cols-2 lg:items-center">
-        <div className="py-16 px-10 xl:px-20">
-          <h1 className="font-heading text-4xl xl:text-5xl font-bold leading-tight">
-            <span className="block text-blue-dark">{dict.hero.desktop.headline1}</span>
+    <section id="dht-control" className="bg-blue-light text-blue-dark">
+      <div className="mx-auto max-w-6xl px-4 pt-8 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-16 lg:items-center">
+        <div className="text-center lg:text-start lg:pb-14">
+          <h1 className="font-heading font-bold leading-[1.08] text-[2.125rem] sm:text-5xl xl:text-6xl">
+            <span className="block">{dict.hero.desktop.headline1}</span>
             <span className="block text-blue-bright">{dict.hero.desktop.headline2}</span>
           </h1>
-
-          <p className="mt-6 text-lg text-gray-600 max-w-md">
-            {dict.hero.desktop.description}
-          </p>
-
-          <div className="mt-8 space-y-4">
-            {dict.benefits.items.map((b) => (
-              <div key={b.label} className="flex items-center gap-3">
-                <span className="flex items-center justify-center w-11 h-11 rounded-full border-2 border-blue-bright/40 text-blue-bright shrink-0">
-                  <HairIcon />
-                </span>
-                <span className="font-bold text-sm tracking-wide uppercase text-blue-dark">
-                  {b.label}
-                </span>
-              </div>
-            ))}
+          <p className="mt-4 text-base sm:text-lg font-medium text-balance">{dict.hero.desktop.description}</p>
+          <div className="mt-5 flex flex-col items-center lg:items-start">
+            <span className="text-sm font-medium">{dict.hero.from}</span>
+            <Price offerId="offre-1" price={175} insteadOf={dict.hero.insteadOf} className="text-4xl text-blue-bright" />
           </div>
-        </div>
-
-        <div className="relative self-stretch min-h-[560px] xl:min-h-[640px]">
-          <Image
-            src="/images/hero-model.jpg"
-            alt="OKA Nutrition DHT Control"
-            fill
-            sizes="50vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-
-      <div className="lg:hidden">
-        <p className="bg-white px-4 py-2 text-center text-xs font-semibold text-blue-dark">
-          {locale === 'ar' ? 'توصيل مجاني • الدفع عند الاستلام' : 'Livraison gratuite • Paiement à réception'}
-        </p>
-        <div className="relative w-full aspect-[500/400] bg-blue-light">
-          <Image
-            src={`/images/hero-banner${suffix}.jpg`}
-            alt="OKA Nutrition DHT Control"
-            fill
-            sizes="100vw"
-            className="object-contain"
-            priority
-          />
-        </div>
-      </div>
-
-      <div className="bg-blue-light py-8 sm:py-12">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-center">
-            <div className="inline-flex items-center gap-2 text-blue-dark text-xs sm:text-sm font-bold">
-              <span className="text-yellow-400 tracking-tight">★★★★★</span>
-              {dict.hero.rating}
-            </div>
-          </div>
-
-          <h2 className="mt-3 text-center font-heading text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-blue-dark">
+          <a href="#offres" className="btn-primary hidden lg:inline-block mt-7 !py-4 !px-10">
             {dict.hero.chooseCure}
-          </h2>
+          </a>
+        </div>
 
-          <div className="mt-6 flex sm:grid sm:grid-cols-2 gap-3 sm:gap-8 max-w-3xl mx-auto overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-auto sm:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {packs.map((pack) => (
-              <div
-                key={pack.id}
-                className={`relative bg-white rounded-2xl sm:rounded-[1.75rem] shadow-lg overflow-hidden border-2 shrink-0 w-[70%] sm:w-auto snap-center ${
-                  pack.isBestValue ? 'border-blue-bright' : 'border-transparent'
-                }`}
-              >
-                {pack.badge && (
-                  <span className="absolute top-2 start-2 sm:top-4 sm:start-4 bg-blue-dark text-white text-[9px] sm:text-sm font-bold px-2 py-1 sm:px-3.5 sm:py-2 rounded-full z-10">
-                    {pack.badge}
-                  </span>
-                )}
-
-                <div className="relative aspect-[4/5] bg-blue-light">
-                  <Image
-                    src={pack.image}
-                    alt={pack.title}
-                    fill
-                    sizes="(max-width: 639px) 70vw, 360px"
-                    className="object-contain"
-                  />
-                </div>
-
-                <div className="p-4 sm:p-8 text-center">
-                  <h3 className="font-heading text-sm sm:text-2xl font-bold text-blue-dark">
-                    {pack.title}
-                  </h3>
-                  <p className="mt-0.5 text-xs sm:text-base text-gray-600 leading-tight">
-                    {pack.description}
-                  </p>
-                  <p className="mt-2 sm:mt-3 font-heading text-xl sm:text-3xl font-extrabold text-blue-bright">
-                    {pack.price} DH
-                  </p>
-                  <button
-                    onClick={() => openModal(pack)}
-                    className="btn-primary w-full mt-3 sm:mt-5 py-2 sm:py-4 text-xs sm:text-base"
-                  >
-                    {dict.hero.commander}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex sm:hidden items-center justify-center gap-1.5 mt-4">
-            {packs.map((pack) => (
-              <span key={pack.id} className="w-1.5 h-1.5 rounded-full bg-blue-bright/30" />
-            ))}
-          </div>
-
-          <div className="mt-6 flex justify-center">
-            <a href="#formule" className="btn-outline py-3 px-8">
-              {dict.hero.seeFormula}
-            </a>
-          </div>
+        <div className="relative w-full max-w-[21rem] sm:max-w-md mx-auto aspect-[4/5] rounded-t-full overflow-hidden bg-[#cbdcee]">
+          <Image src="/images/hero-model.jpg" alt="Öka DHT Control" fill sizes="(max-width: 1023px) 340px, 448px" className="object-cover object-[50%_35%]" priority />
         </div>
       </div>
 
-      <div style={{ backgroundColor: '#0E1C4D' }} className="py-3.5">
-        <div className="container mx-auto px-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-bold text-white text-center">
-          <span className="inline-flex items-center gap-2">
-            <svg className="w-4 h-4 text-blue-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16V6a1 1 0 011-1h6a1 1 0 011 1v10m-8 0h8m-8 0a2 2 0 11-4 0m4 0a2 2 0 104 0m4 0a2 2 0 104 0m-4 0h4m0 0V9a1 1 0 00-.293-.707l-2-2A1 1 0 0016 6h-1" />
-            </svg>
-            {dict.hero.shipping}
-          </span>
-          <span className="hidden sm:inline text-white/30">|</span>
-          <span className="inline-flex items-center gap-2">
-            <svg className="w-4 h-4 text-blue-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .672-3 1.5S10.343 11 12 11s3 .672 3 1.5-1.343 1.5-3 1.5m0-6V6m0 1.5V14m0 1.5V16m0-14a10 10 0 100 20 10 10 0 000-20z" />
-            </svg>
-            {dict.hero.payment}
-          </span>
+      <div className="bg-blue-bright text-white">
+        <ul className="mx-auto max-w-6xl px-4 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-12 gap-y-1 text-sm font-semibold">
+          <li>{dict.hero.shipping}</li>
+          <li>{dict.hero.payment}</li>
+        </ul>
+      </div>
+
+      <div id="offres" className="mx-auto max-w-5xl px-4 py-14 md:py-20 scroll-mt-16">
+        <h2 className="text-center font-heading text-3xl md:text-5xl font-bold">{dict.hero.chooseCure}</h2>
+        <p className="mt-3 text-center text-sm font-medium">{dict.hero.rating}</p>
+
+        <div className="mt-8 grid md:grid-cols-2 gap-5 md:gap-8">
+          {packs.map((pack) => {
+            const best = pack.id === 'offre-2';
+            return (
+              <article key={pack.id} className={`rounded-3xl overflow-hidden flex flex-col ${best ? 'bg-blue-bright text-white' : 'bg-white'}`}>
+                <div className="relative aspect-[10/9]">
+                  <Image src={pack.image} alt={pack.description} fill sizes="(max-width: 767px) 92vw, 480px" className="object-cover" />
+                </div>
+                <div className="p-6 md:p-8 flex flex-col flex-1">
+                  <h3 className="font-heading text-2xl font-bold">{pack.title}</h3>
+                  <p className="mt-1 mb-4 text-base">{pack.description}</p>
+                  <Price
+                    offerId={pack.id}
+                    price={pack.price}
+                    insteadOf={dict.hero.insteadOf}
+                    className={`text-5xl ${best ? '' : 'text-blue-bright'}`}
+                    oldClassName={best ? 'text-white' : 'text-[#0b1b5c]/75'}
+                  />
+                  {best && <p className="mt-2 text-sm font-semibold">{dict.hero.savings}</p>}
+                  <div className="mt-auto pt-6">
+                    <button
+                      type="button"
+                      onClick={() => openModal(pack)}
+                      className={`w-full min-h-13 rounded-full font-semibold transition ${
+                        best ? 'bg-blue-light text-blue-dark hover:bg-white' : 'btn-primary'
+                      }`}
+                    >
+                      {dict.hero.commander}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

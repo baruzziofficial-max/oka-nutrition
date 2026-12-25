@@ -29,7 +29,7 @@ export default function HomePage() {
         <div className="order-1">
           <Hero />
         </div>
-        <div className="order-2 lg:order-3">
+        <div className="order-2">
           <Benefits />
         </div>
         <div className="order-4">

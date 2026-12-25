@@ -1,37 +1,23 @@
-﻿'use client';
+'use client';
 
-import { useState } from 'react';
 import { useLocale } from '@/context/LocaleContext';
 
 export default function FAQ() {
   const { dict } = useLocale();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-white">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <div className="text-center mb-12">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-blue-dark">
-            {dict.faq.heading}
-          </h2>
-          <div className="divider-blue mt-4" />
-        </div>
-
-        <div className="space-y-3">
-          {dict.faq.items.map((faq, idx) => (
-            <div key={idx} className="card-premium py-4">
-              <button
-                type="button"
-                className="flex justify-between items-center w-full text-start font-semibold text-blue-dark hover:text-blue-bright transition"
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-              >
+    <section id="faq" className="bg-white text-blue-dark py-14 md:py-20">
+      <div className="mx-auto max-w-3xl px-4">
+        <h2 className="font-heading text-3xl md:text-5xl font-bold">{dict.faq.heading}</h2>
+        <div className="mt-6 border-b border-[#0b1b5c]/20">
+          {dict.faq.items.map((faq) => (
+            <details key={faq.q} className="group border-t border-[#0b1b5c]/20">
+              <summary className="flex justify-between items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base md:text-lg font-semibold">
                 {faq.q}
-                <span className="text-xl ms-4 shrink-0">{openIndex === idx ? '−' : '+'}</span>
-              </button>
-              {openIndex === idx && (
-                <p className="mt-3 text-gray-600 leading-relaxed">{faq.a}</p>
-              )}
-            </div>
+                <span aria-hidden="true" className="text-2xl leading-none text-blue-bright transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="pb-5 leading-relaxed">{faq.a}</p>
+            </details>
           ))}
         </div>
       </div>

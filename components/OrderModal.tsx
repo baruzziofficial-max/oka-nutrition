@@ -3,6 +3,7 @@
 import { useOrder } from '@/context/OrderContext';
 import { useLocale } from '@/context/LocaleContext';
 import Image from 'next/image';
+import { OFFER_IMAGES, OLD_PRICES } from '@/lib/offers';
 import { dictionaries } from '@/lib/i18n/dictionaries';
 import { normalizeMoroccanPhone } from '@/lib/phone';
 import { useState, useEffect, useRef } from 'react';
@@ -38,7 +39,6 @@ export default function OrderModal() {
   const { locale: pageLocale } = useLocale();
   const locale = modalLocale ?? pageLocale;
   const dict = dictionaries[locale];
-  const suffix = locale === 'ar' ? '-ar' : '';
   const [step, setStep] = useState<'offers' | 'form' | 'success'>('offers');
   const [chosenOffer, setChosenOffer] = useState<Offer | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -80,7 +80,7 @@ export default function OrderModal() {
       price: 175,
       badge: dict.orderModal.offre1.badge,
       description: dict.orderModal.offre1.description,
-      image: `/images/offre-1${suffix}.jpg`,
+      image: OFFER_IMAGES['offre-1'],
     },
     {
       id: 'offre-2',
@@ -88,7 +88,7 @@ export default function OrderModal() {
       price: 349,
       badge: dict.orderModal.offre2.badge,
       description: dict.orderModal.offre2.description,
-      image: `/images/offre-2${suffix}.jpg`,
+      image: OFFER_IMAGES['offre-2'],
     },
   ];
 
@@ -253,8 +253,8 @@ export default function OrderModal() {
                     : 'border-gray-100 hover:border-blue-bright/50'
                 }`}
               >
-                <div className="relative w-32 h-32 flex-shrink-0">
-                  <Image src={offer.image} alt={offer.title} fill className="object-contain" />
+                <div className="relative w-full aspect-[10/9] sm:w-40 rounded-xl overflow-hidden flex-shrink-0">
+                  <Image src={offer.image} alt={offer.title} fill sizes="(max-width: 639px) 80vw, 160px" className="object-cover" />
                 </div>
                 <div className="flex-1 text-center sm:text-start">
                   <span className="inline-block bg-blue-bright text-white text-xs font-bold px-3 py-1 rounded-full mb-1">
@@ -262,7 +262,7 @@ export default function OrderModal() {
                   </span>
                   <h3 className="text-xl font-bold text-blue-dark">{offer.title}</h3>
                   <p className="text-gray-600">{offer.description}</p>
-                  <p className="text-2xl font-extrabold text-blue-bright mt-1">{offer.price} DH</p>
+                  <p className="text-2xl font-extrabold text-blue-bright mt-1" dir="ltr">{offer.price} DH <s className="text-base font-medium text-[#0b1b5c]/75">{OLD_PRICES[offer.id]} DH</s></p>
                 </div>
                 <button
                   onClick={() => handleSelectOffer(offer)}
@@ -278,13 +278,13 @@ export default function OrderModal() {
         {step === 'form' && chosenOffer && (
           <div>
             <div className="flex items-center gap-4 p-4 rounded-2xl bg-blue-light mb-4">
-              <div className="relative w-16 h-16 flex-shrink-0">
-                <Image src={chosenOffer.image} alt={chosenOffer.title} fill className="object-contain" />
+              <div className="relative w-20 h-[4.5rem] rounded-lg overflow-hidden flex-shrink-0">
+                <Image src={chosenOffer.image} alt={chosenOffer.title} fill sizes="(max-width: 639px) 80vw, 160px" className="object-cover" />
               </div>
               <div>
                 <p className="font-bold text-blue-dark">{chosenOffer.title}</p>
                 <p className="text-sm text-gray-600">{chosenOffer.description}</p>
-                <p className="font-extrabold text-blue-bright">{chosenOffer.price} DH</p>
+                <p className="font-extrabold text-blue-bright" dir="ltr">{chosenOffer.price} DH <s className="text-sm font-medium text-[#0b1b5c]/75">{OLD_PRICES[chosenOffer.id]} DH</s></p>
               </div>
             </div>
 
@@ -328,7 +328,7 @@ export default function OrderModal() {
                   <p className="mt-1 text-sm text-red-600" role="alert">
                     {locale === 'ar'
                       ? 'دخل رقم هاتف مغربي صحيح، مثلاً 0612345678.'
-                      : 'Saisissez un numéro marocain valide, ex. 0612345678.'}
+                      : 'Saisis un numéro marocain valide, ex. 0612345678.'}
                   </p>
                 )}
               </div>
@@ -351,7 +351,7 @@ export default function OrderModal() {
             <p className="mt-3 text-center text-xs text-gray-500">
               {locale === 'ar'
                 ? 'سيتم تأكيد عنوان التوصيل معك قبل الإرسال.'
-                : 'Votre adresse de livraison sera confirmée avec vous avant expédition.'}
+                : 'Ton adresse de livraison sera confirmée avec toi avant expédition.'}
             </p>
 
             {submitError && (
