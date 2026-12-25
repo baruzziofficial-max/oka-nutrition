@@ -56,6 +56,8 @@ export const fr: Dictionary = {
     },
   },
   benefits: {
+    watch: 'Voir la vidéo',
+    videoLabel: 'Vidéo : DHT Control expliqué en 35 secondes',
     heading: 'Une formule, trois actions',
     items: [
       { label: 'Freine la chute', desc: 'Agit sur les récepteurs responsables de la chute de cheveux.' },

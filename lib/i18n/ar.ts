@@ -56,6 +56,8 @@ export const ar: Dictionary = {
     },
   },
   benefits: {
+    watch: 'شاهد الفيديو',
+    videoLabel: 'فيديو: DHT Control في 35 ثانية',
     heading: 'تركيبة واحدة، ثلاث فوائد',
     items: [
       { label: 'يوقف التساقط', desc: 'يعمل على المستقبلات المسؤولة عن تساقط الشعر.' },
