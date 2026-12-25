@@ -28,8 +28,8 @@ export default function HomePage() {
       <main>
         <Hero />
         <ProductPanel />
-        <Formula />
         <Benefits />
+        <Formula />
         <Routine />
         <Reviews />
         <FAQ />

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
-import { Instrument_Sans, Cairo } from 'next/font/google';
+import { Instrument_Sans, League_Gothic, Cairo } from 'next/font/google';
 import './globals.css';
 import { OrderProvider } from '@/context/OrderContext';
 import HtmlAttributes from '@/components/HtmlAttributes';
@@ -9,6 +9,11 @@ const instrument = Instrument_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-instrument',
+});
+const league = League_Gothic({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-league',
 });
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -82,7 +87,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" className="scroll-smooth">
-      <body className={`${instrument.className} ${instrument.variable} ${cairo.variable}`}>
+      <body className={`${instrument.className} ${instrument.variable} ${league.variable} ${cairo.variable}`}>
         <HtmlAttributes />
         <OrderProvider>{children}</OrderProvider>
         <Analytics />

@@ -31,7 +31,7 @@ export default function ProductPanel() {
         </div>
 
         <div className="px-5 py-8 lg:p-0">
-          <h2 className="font-heading font-semibold text-3xl lg:text-4xl">{product.name}</h2>
+          <h2 className="text-6xl lg:text-7xl"><span className="font-display block">{product.name}</span></h2>
           <p className="mt-1 text-base">{product.type}</p>
           <p className="mt-4 text-base leading-relaxed">
             {dict.hero.formulaSummary}{' '}

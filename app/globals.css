@@ -41,7 +41,7 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--color-blue-bright);
+  background-color: var(--color-blue-dark);
   color: white;
   font-weight: 600;
   padding: 0.75rem 2rem;
@@ -49,7 +49,7 @@ body {
   transition: background-color 0.2s ease;
 }
 .btn-primary:hover {
-  background-color: var(--color-blue-dark);
+  background-color: var(--color-blue-bright);
 }
 .btn-primary:focus-visible,
 .btn-outline:focus-visible {
@@ -58,15 +58,15 @@ body {
 }
 
 .btn-outline {
-  border: 1px solid var(--color-blue-bright);
-  color: var(--color-blue-bright);
+  border: 1px solid var(--color-blue-dark);
+  color: var(--color-blue-dark);
   font-weight: 600;
   padding: 0.75rem 2rem;
   border-radius: 0.625rem;
   transition: all 0.3s ease;
 }
 .btn-outline:hover {
-  background-color: var(--color-blue-bright);
+  background-color: var(--color-blue-dark);
   color: white;
 }
 
@@ -110,3 +110,12 @@ section[id] {
 .font-arabic .font-heading {
   font-family: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
 }
+/* Titres : lettres hautes et étroites. L'arabe garde Cairo, en gras. */
+.font-display { font-family: var(--font-league), 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.005em; text-wrap: balance; }
+.font-arabic .font-display { font-family: var(--font-cairo), sans-serif; font-weight: 800; line-height: 1.25; letter-spacing: 0; font-size: 0.5em; }
+
+/* Flacon de l'accueil : il flotte, et se redresse au défilement (--turn va de 0 à 1). */
+.hero-bottle { transform: translate3d(0, calc(var(--turn, 0) * 4%), 0) rotate(calc(var(--side, 1) * (-34deg + var(--turn, 0) * 34deg))); will-change: transform; }
+.hero-bottle > img { animation: hero-float 6s ease-in-out infinite alternate; }
+@keyframes hero-float { from { transform: translateY(-1.2%) rotate(-1.2deg); } to { transform: translateY(1.2%) rotate(1.2deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-bottle > img { animation: none; } }

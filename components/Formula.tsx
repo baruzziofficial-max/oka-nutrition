@@ -9,7 +9,7 @@ export default function Formula() {
     <section id="formule" className="bg-blue-light text-blue-dark scroll-mt-16">
       <div className="mx-auto max-w-6xl px-5 lg:px-4 py-16 lg:py-24 grid lg:grid-cols-2 gap-8 lg:gap-16">
         <div>
-          <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-balance">{dict.formula.heading}</h2>
+          <h2 className="text-6xl lg:text-8xl"><span className="font-display block">{dict.formula.heading}</span></h2>
           <p className="mt-4 text-base lg:text-lg leading-relaxed max-w-md">{dict.formula.mobileSubtitle}</p>
           <p className="mt-4 text-base lg:text-lg leading-relaxed max-w-md">{dict.formula.posology}</p>
         </div>

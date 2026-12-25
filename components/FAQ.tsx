@@ -8,7 +8,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="bg-white text-blue-dark py-16 lg:py-24">
       <div className="mx-auto max-w-3xl px-5">
-        <h2 className="font-heading text-3xl lg:text-4xl font-semibold">{dict.faq.heading}</h2>
+        <h2 className="text-6xl lg:text-8xl"><span className="font-display block">{dict.faq.heading}</span></h2>
         <div className="mt-6 border-b border-[#1c1b19]/20">
           {dict.faq.items.map((faq) => (
             <details key={faq.q} className="group border-t border-[#1c1b19]/20">

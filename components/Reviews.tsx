@@ -10,7 +10,7 @@ export default function Reviews() {
   return (
     <section id="avis" className="bg-white text-blue-dark py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 lg:px-4">
-        <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-balance">{dict.reviews.heading}</h2>
+        <h2 className="text-6xl lg:text-8xl"><span className="font-display block">{dict.reviews.heading}</span></h2>
         <p className="mt-3 text-base">{dict.reviews.ratingBadge}</p>
 
         <div className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-px-5 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-6 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">

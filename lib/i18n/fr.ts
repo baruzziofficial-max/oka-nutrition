@@ -57,7 +57,7 @@ export const fr: Dictionary = {
     ],
   },
   formula: {
-    heading: 'La force de DHT Control',
+    heading: 'La force de DHT Control',
     headingHighlight: '',
     mobileSubtitle: '6 actifs sélectionnés pour soutenir la force, la densité et la santé du cheveu.',
     tags: 'DHT · Force · Densité · Épaisseur · Protection',
