@@ -26,24 +26,24 @@ export default function ProductPanel() {
   return (
     <section id="offres" className="bg-white text-blue-dark scroll-mt-16">
       <div className="mx-auto max-w-6xl lg:px-4 lg:py-20 grid lg:grid-cols-2 lg:gap-16 lg:items-center">
-        <div className="relative aspect-[10/9] bg-[#e1d8cc] lg:order-2" dir="ltr">
-          <Image src="/images/socle.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 560px" className="object-cover" />
+        <div className="relative aspect-[1449/1300] overflow-hidden bg-blue-light lg:order-2" dir="ltr">
+          <Image src="/images/promo-solo.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 560px" className="object-cover" />
           {/* Les 2 flacons achetés. Le 3e arrive de l'accueil (PromoStory). */}
           <Image
-            src="/images/duo.webp"
+            src="/images/promo-duo.jpg"
             alt={selectedId === 'offre-2' ? selected.description : ''}
             fill
             sizes="(max-width: 1023px) 100vw, 560px"
             className={`object-cover transition-opacity duration-300 ${selectedId === 'offre-2' ? '' : 'opacity-0'}`}
           />
-          <div data-gift-slot className="absolute left-[31.39%] top-[17.94%] w-[37.21%] aspect-[1160/1870]">
+          <div data-gift-slot className="absolute left-[30.02%] top-[13.08%] w-[40.03%] aspect-[1160/1870]">
             <div className="gift-shadow absolute left-[12%] bottom-[3.2%] w-[82%] h-[4.5%] rounded-[50%] bg-black/45 blur-[6px]" />
           </div>
           <span
             data-on={selectedId === 'offre-2'}
-            className="gift-badge absolute z-30 left-[41.25%] top-[2.5%] rounded-full bg-blue-bright text-white w-[17.5%] aspect-square flex flex-col items-center justify-center text-center"
+            className="gift-badge absolute z-30 left-[41.6%] top-[1%] rounded-full bg-blue-bright text-white w-[16.8%] aspect-square flex flex-col items-center justify-center text-center"
           >
-            <span dir={locale === 'ar' ? 'rtl' : 'ltr'} className="text-sm sm:text-xl lg:text-lg font-semibold leading-tight">{product.gift}</span>
+            <span dir={locale === 'ar' ? 'rtl' : 'ltr'} className="text-[13px] sm:text-xl lg:text-lg font-semibold leading-tight">{product.gift}</span>
           </span>
         </div>
 
