@@ -9,10 +9,10 @@ export default function Benefits() {
   return (
     <section className="text-blue-dark">
       <div className="mx-auto max-w-6xl px-5 lg:px-4 pt-10 pb-14 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 lg:items-center">
-        {/* L'arche de l'affiche : une bleue derrière, la photo devant. */}
+        {/* L'arche de l'affiche : une blanche derrière, la photo sur fond bleu devant. */}
         <div className="relative mx-auto w-full max-w-[30rem] pe-5 pt-5">
-          <div className="absolute inset-y-0 end-0 start-5 rounded-t-full bg-blue-bright" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-[#dcd6cc]">
+          <div className="absolute inset-y-0 end-0 start-5 rounded-t-full bg-white" aria-hidden="true" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-blue-bright">
             <Image src="/images/homme-video.jpg" alt="Homme tenant un flacon Öka DHT Control" fill sizes="(max-width: 1023px) 90vw, 460px" className="object-cover object-center" />
           </div>
         </div>
