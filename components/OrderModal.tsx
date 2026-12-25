@@ -75,20 +75,20 @@ export default function OrderModal() {
 
   const offers: Offer[] = [
     {
-      id: 'offre-1',
-      title: dict.orderModal.offre1.title,
-      price: 175,
-      badge: dict.orderModal.offre1.badge,
-      description: dict.orderModal.offre1.description,
-      image: OFFER_IMAGES['offre-1'],
-    },
-    {
       id: 'offre-2',
       title: dict.orderModal.offre2.title,
       price: 349,
       badge: dict.orderModal.offre2.badge,
       description: dict.orderModal.offre2.description,
       image: OFFER_IMAGES['offre-2'],
+    },
+    {
+      id: 'offre-1',
+      title: dict.orderModal.offre1.title,
+      price: 175,
+      badge: dict.orderModal.offre1.badge,
+      description: dict.orderModal.offre1.description,
+      image: OFFER_IMAGES['offre-1'],
     },
   ];
 
@@ -290,6 +290,7 @@ export default function OrderModal() {
 
             <div className="mb-5 rounded-xl border border-blue-bright/20 bg-blue-light/50 px-4 py-3 text-center text-sm font-semibold text-blue-dark">
               {reassurance}
+              <span className="block font-medium">{dict.hero.delay}</span>
             </div>
 
             <div className="space-y-3">

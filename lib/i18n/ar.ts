@@ -18,6 +18,8 @@ export const ar: Dictionary = {
     shipping: 'توصيل مجاني في جميع أنحاء المغرب',
     payment: 'الدفع عند الاستلام',
     from: 'ابتداءً من',
+    problem: 'تساقط الشعر؟',
+    delay: 'التوصيل خلال 24 إلى 48 ساعة عمل، حسب المدينة',
     insteadOf: 'بدلاً من',
     savings: 'توفر 248 درهم',
     packs: {

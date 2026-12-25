@@ -15,6 +15,8 @@ export type Dictionary = {
     shipping: string;
     payment: string;
     from: string;
+    problem: string;
+    delay: string;
     insteadOf: string;
     savings: string;
     packs: {

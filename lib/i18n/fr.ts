@@ -18,6 +18,8 @@ export const fr: Dictionary = {
     shipping: 'Livraison gratuite partout au Maroc',
     payment: 'Paiement à la réception',
     from: 'À partir de',
+    problem: 'Chute de cheveux ?',
+    delay: 'Livré en 24 à 48 h ouvrées, selon la ville',
     insteadOf: 'au lieu de',
     savings: 'Tu économises 248 DH',
     packs: {

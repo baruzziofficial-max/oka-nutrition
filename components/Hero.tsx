@@ -33,6 +33,7 @@ export default function Hero() {
     <section id="dht-control" className="bg-blue-light text-blue-dark">
       <div className="mx-auto max-w-6xl px-4 pt-8 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-16 lg:items-center">
         <div className="text-center lg:text-start lg:pb-14">
+          <p className="mb-2 text-lg sm:text-xl font-semibold">{dict.hero.problem}</p>
           <h1 className="font-heading font-bold leading-[1.08] text-[2.125rem] sm:text-5xl xl:text-6xl">
             <span className="block">{dict.hero.desktop.headline1}</span>
             <span className="block text-blue-bright">{dict.hero.desktop.headline2}</span>
@@ -55,6 +56,7 @@ export default function Hero() {
       <div className="bg-white">
         <ul className="mx-auto max-w-6xl px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-x-12 gap-y-1 text-sm font-semibold">
           <li>{dict.hero.shipping}</li>
+          <li>{dict.hero.delay}</li>
           <li>{dict.hero.payment}</li>
         </ul>
       </div>
@@ -89,6 +91,7 @@ export default function Hero() {
                     >
                       {dict.hero.commander}
                     </button>
+                    <p className="mt-3 text-center text-sm">{dict.hero.delay}</p>
                   </div>
                 </div>
               </article>

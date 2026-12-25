@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-[calc(10rem+env(safe-area-inset-bottom))] lg:bottom-6 end-6 z-40 bg-green-500 text-white rounded-full p-3 shadow-lg flex items-center justify-center"
+      className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] lg:bottom-6 end-6 z-40 bg-green-500 text-white rounded-full p-3 shadow-lg flex items-center justify-center"
       aria-label="Contactez-nous sur WhatsApp"
     >
       <svg
