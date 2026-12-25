@@ -145,7 +145,7 @@ export const fr: Dictionary = {
     address: 'Adresse exacte',
     addressPlaceholder: 'Rue, numéro, quartier, repère...',
      back: 'Retour',
-    confirmOrder: 'Confirmer ma commande',
+    confirmOrder: 'Confirmer',
     whatsappStepTitle: 'Commande confirmée ✅',
     whatsappStepMessage: 'Souhaitez-vous aussi confirmer votre commande par WhatsApp ?',
     confirmWhatsapp: 'Confirmer avec message WhatsApp',
