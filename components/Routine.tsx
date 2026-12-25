@@ -15,7 +15,7 @@ export default function Routine() {
         </div>
         {/* Arche crème, flacon coupé par le bord du bloc. */}
         <div className="relative h-[24rem] lg:h-auto">
-          <div className="absolute bottom-0 inset-x-0 mx-auto w-[78%] max-w-[24rem] h-[88%] lg:h-[82%] rounded-t-full bg-blue-light" aria-hidden="true" />
+          <div className="absolute -bottom-px inset-x-0 mx-auto w-[78%] max-w-[24rem] h-[88%] lg:h-[82%] rounded-t-full bg-blue-light" aria-hidden="true" />
           <Image src="/images/flacon-seul.webp" alt="Flacon Öka DHT Control" width={1160} height={1870} sizes="300px" className="absolute inset-x-0 mx-auto top-[24%] lg:top-[28%] w-[62%] max-w-[18.5rem] h-auto" />
         </div>
       </div>

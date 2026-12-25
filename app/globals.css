@@ -131,10 +131,7 @@ section[id] {
 .gift-badge { transform: scale(0.7); }
 .promo-story[data-landed='true'] .gift-shadow { opacity: 1; }
 .promo-story[data-landed='true'] .gift-badge[data-on='true'] { opacity: 1; transform: none; }
-/* L'offre apparaît quand le flacon est posé, pour ne pas être coupée par son passage. */
-.gift-offer { opacity: 0; transform: translateY(0.75rem); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.promo-story[data-landed='true'] .gift-offer { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .gift-bottle > img { animation: none; }
-  .gift-shadow, .gift-badge, .gift-offer { transition: none; }
+  .gift-shadow, .gift-badge { transition: none; }
 }
