@@ -5,7 +5,7 @@ export default function Price({
   price,
   insteadOf,
   className = 'text-4xl',
-  oldClassName = 'text-[#0b1b5c]/75',
+  oldClassName = 'text-[#1c1b19]/75',
 }: {
   offerId: string;
   price: number;

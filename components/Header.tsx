@@ -19,7 +19,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-blue-light border-b border-[#0b1b5c]/10">
+    <header className="sticky top-0 z-50 bg-blue-light border-b border-[#1c1b19]/10">
       <div className="mx-auto max-w-6xl px-4 h-16 grid grid-cols-[1fr_auto_1fr] items-center">
         <div>
           <button
@@ -43,7 +43,7 @@ export default function Header() {
         </div>
 
         <Link href={locale === 'ar' ? '/ar' : '/'}>
-          <Image src="/images/logo-marine.png" alt="Öka Nutrition" width={398} height={280} className="h-11 w-auto" loading="eager" />
+          <Image src="/images/logo-bleu.png" alt="Öka Nutrition" width={398} height={280} className="h-11 w-auto" loading="eager" />
         </Link>
 
         <div className="flex items-center justify-end gap-4">

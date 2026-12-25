@@ -9,13 +9,13 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-blue-light text-blue-dark pt-10 pb-4 border-t border-[#0b1b5c]/10"
+      className="bg-blue-light text-blue-dark pt-10 pb-4 border-t border-[#1c1b19]/10"
     >
       <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Logo & Description */}
         <div>
           <Image
-            src="/images/logo-marine.png"
+            src="/images/logo-bleu.png"
             alt="OKA Nutrition"
             width={398}
             height={280}
@@ -114,7 +114,7 @@ export default function Footer() {
 
       {/* Copyright */}
       <div className="container mx-auto px-4">
-        <div className="border-t border-[#0b1b5c]/10 mt-6 pt-3 md:mt-4 md:pt-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-[#0b1b5c]/80 text-center">
+        <div className="border-t border-[#1c1b19]/10 mt-6 pt-3 md:mt-4 md:pt-3 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-[#1c1b19]/80 text-center">
           <span>
             © {new Date().getFullYear()} OKA Nutrition.{' '}
             {dict.footer.copyright}

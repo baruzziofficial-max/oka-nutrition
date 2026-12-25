@@ -262,7 +262,7 @@ export default function OrderModal() {
                   </span>
                   <h3 className="text-xl font-bold text-blue-dark">{offer.title}</h3>
                   <p className="text-gray-600">{offer.description}</p>
-                  <p className="text-2xl font-extrabold text-blue-bright mt-1" dir="ltr">{offer.price} DH <s className="text-base font-medium text-[#0b1b5c]/75">{OLD_PRICES[offer.id]} DH</s></p>
+                  <p className="text-2xl font-extrabold text-blue-bright mt-1" dir="ltr">{offer.price} DH <s className="text-base font-medium text-[#1c1b19]/75">{OLD_PRICES[offer.id]} DH</s></p>
                 </div>
                 <button
                   onClick={() => handleSelectOffer(offer)}
@@ -284,7 +284,7 @@ export default function OrderModal() {
               <div>
                 <p className="font-bold text-blue-dark">{chosenOffer.title}</p>
                 <p className="text-sm text-gray-600">{chosenOffer.description}</p>
-                <p className="font-extrabold text-blue-bright" dir="ltr">{chosenOffer.price} DH <s className="text-sm font-medium text-[#0b1b5c]/75">{OLD_PRICES[chosenOffer.id]} DH</s></p>
+                <p className="font-extrabold text-blue-bright" dir="ltr">{chosenOffer.price} DH <s className="text-sm font-medium text-[#1c1b19]/75">{OLD_PRICES[chosenOffer.id]} DH</s></p>
               </div>
             </div>
 

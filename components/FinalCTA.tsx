@@ -12,12 +12,12 @@ export default function FinalCTA() {
 
   return (
     <section className="bg-blue-light text-blue-dark px-4 py-14 md:py-20">
-      <div className="mx-auto max-w-6xl bg-blue-bright text-white rounded-3xl overflow-hidden grid md:grid-cols-2">
+      <div className="mx-auto max-w-6xl bg-white rounded-3xl overflow-hidden grid md:grid-cols-2">
         <div className="p-7 md:p-14 flex flex-col justify-center items-start">
           <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight text-balance">{dict.finalCta.heading}</h2>
           <p className="mt-3 mb-5 text-base md:text-lg">{dict.finalCta.body}</p>
-          <Price offerId="offre-2" price={349} insteadOf={dict.hero.insteadOf} className="text-5xl" oldClassName="text-white" />
-          <button type="button" onClick={() => openModal()} className="mt-7 min-h-13 px-9 rounded-full bg-blue-light text-blue-dark font-semibold hover:bg-white transition">
+          <Price offerId="offre-2" price={349} insteadOf={dict.hero.insteadOf} className="text-5xl text-blue-bright" />
+          <button type="button" onClick={() => openModal()} className="btn-primary mt-7 min-h-13 !px-9">
             {dict.finalCta.cta}
           </button>
         </div>

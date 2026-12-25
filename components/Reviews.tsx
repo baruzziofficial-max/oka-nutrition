@@ -8,7 +8,7 @@ export default function Reviews() {
   const { dict } = useLocale();
 
   return (
-    <section id="avis" className="bg-blue-light text-blue-dark py-14 md:py-20">
+    <section id="avis" className="bg-blue-light text-blue-dark pb-14 md:pb-20">
       <div className="mx-auto max-w-6xl px-4">
         <h2 className="font-heading text-3xl md:text-5xl font-bold text-balance">{dict.reviews.heading}</h2>
         <p className="mt-3 text-base font-medium">{dict.reviews.ratingBadge}</p>

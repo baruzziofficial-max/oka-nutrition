@@ -47,13 +47,13 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="relative w-full max-w-[21rem] sm:max-w-md mx-auto aspect-[4/5] rounded-t-full overflow-hidden bg-[#cbdcee]">
-          <Image src="/images/hero-model.jpg" alt="Öka DHT Control" fill sizes="(max-width: 1023px) 340px, 448px" className="object-cover object-[50%_35%]" priority />
+        <div className="relative w-full max-w-[21rem] sm:max-w-md mx-auto aspect-[4/5] rounded-t-full overflow-hidden bg-[#e7e2d8]">
+          <Image src="/images/hero-homme.jpg" alt="Öka DHT Control" fill sizes="(max-width: 1023px) 340px, 448px" className="object-cover object-[50%_35%]" priority />
         </div>
       </div>
 
-      <div className="bg-blue-bright text-white">
-        <ul className="mx-auto max-w-6xl px-4 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-12 gap-y-1 text-sm font-semibold">
+      <div className="bg-white">
+        <ul className="mx-auto max-w-6xl px-4 py-5 flex flex-col sm:flex-row items-center justify-center gap-x-12 gap-y-1 text-sm font-semibold">
           <li>{dict.hero.shipping}</li>
           <li>{dict.hero.payment}</li>
         </ul>
@@ -67,7 +67,7 @@ export default function Hero() {
           {packs.map((pack) => {
             const best = pack.id === 'offre-2';
             return (
-              <article key={pack.id} className={`rounded-3xl overflow-hidden flex flex-col ${best ? 'bg-blue-bright text-white' : 'bg-white'}`}>
+              <article key={pack.id} className="rounded-3xl overflow-hidden flex flex-col bg-white">
                 <div className="relative aspect-[10/9]">
                   <Image src={pack.image} alt={pack.description} fill sizes="(max-width: 767px) 92vw, 480px" className="object-cover" />
                 </div>
@@ -78,17 +78,14 @@ export default function Hero() {
                     offerId={pack.id}
                     price={pack.price}
                     insteadOf={dict.hero.insteadOf}
-                    className={`text-5xl ${best ? '' : 'text-blue-bright'}`}
-                    oldClassName={best ? 'text-white' : 'text-[#0b1b5c]/75'}
+                    className="text-5xl text-blue-bright"
                   />
                   {best && <p className="mt-2 text-sm font-semibold">{dict.hero.savings}</p>}
                   <div className="mt-auto pt-6">
                     <button
                       type="button"
                       onClick={() => openModal(pack)}
-                      className={`w-full min-h-13 rounded-full font-semibold transition ${
-                        best ? 'bg-blue-light text-blue-dark hover:bg-white' : 'btn-primary'
-                      }`}
+                      className={`w-full min-h-13 ${best ? 'btn-primary' : 'btn-outline'}`}
                     >
                       {dict.hero.commander}
                     </button>
