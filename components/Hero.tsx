@@ -64,6 +64,10 @@ export default function Hero() {
       <div id="offres" className="mx-auto max-w-5xl px-4 py-14 md:py-20 scroll-mt-16">
         <h2 className="text-center font-heading text-3xl md:text-5xl font-bold">{dict.hero.chooseCure}</h2>
         <p className="mt-3 text-center text-sm font-medium">{dict.hero.rating}</p>
+        <p className="mt-5 mx-auto max-w-md text-center text-base text-balance">
+          {dict.hero.formulaSummary}{' '}
+          <a href="#formule" className="inline-block py-1 font-semibold text-blue-bright underline underline-offset-4">{dict.hero.formulaLink}</a>
+        </p>
 
         <div className="mt-8 grid md:grid-cols-2 gap-5 md:gap-8">
           {packs.map((pack) => {

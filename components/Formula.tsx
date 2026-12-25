@@ -7,7 +7,7 @@ export default function Formula() {
   const { dict } = useLocale();
 
   return (
-    <section id="formule" className="bg-white text-blue-dark overflow-hidden">
+    <section id="formule" className="bg-white text-blue-dark overflow-hidden scroll-mt-16">
       <div className="mx-auto max-w-6xl px-4 pt-14 md:pt-20 grid md:grid-cols-2 gap-10 md:gap-16 md:items-end">
         <div className="md:pb-20">
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-balance">{dict.formula.heading}</h2>

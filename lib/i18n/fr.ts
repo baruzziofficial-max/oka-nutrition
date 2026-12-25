@@ -17,6 +17,8 @@ export const fr: Dictionary = {
     commander: 'Commander',
     shipping: 'Livraison gratuite partout au Maroc',
     payment: 'Paiement à la réception',
+    formulaSummary: 'Saw Palmetto, L-Méthionine, L-Cystéine, zinc, vitamine D3 et sélénium. 2 gélules par jour.',
+    formulaLink: 'Voir les dosages',
     heroOffer: 'Cure 3 mois : 2 achetés + 1 offert',
     problem: 'Chute de cheveux ?',
     delay: 'Livré en 24 à 48 h ouvrées, selon la ville',

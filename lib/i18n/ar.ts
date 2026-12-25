@@ -17,6 +17,8 @@ export const ar: Dictionary = {
     commander: 'اطلب الآن',
     shipping: 'توصيل مجاني في جميع أنحاء المغرب',
     payment: 'الدفع عند الاستلام',
+    formulaSummary: 'Saw Palmetto وL-Méthionine وL-Cystéine والزنك وفيتامين D3 والسيلينيوم. كبسولتان في اليوم.',
+    formulaLink: 'شاهد الجرعات',
     heroOffer: 'علاج 3 أشهر: اشترِ 2 واحصل على 1 مجانًا',
     problem: 'تساقط الشعر؟',
     delay: 'التوصيل خلال 24 إلى 48 ساعة عمل، حسب المدينة',
