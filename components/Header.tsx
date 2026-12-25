@@ -19,7 +19,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-[#1c1b19]/10">
+    <header className="sticky top-0 z-50 bg-blue-light">
       <div className="mx-auto max-w-6xl px-4 h-16 grid grid-cols-[1fr_auto_1fr] items-center">
         <div>
           <button

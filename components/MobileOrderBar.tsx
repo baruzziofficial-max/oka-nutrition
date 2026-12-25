@@ -13,7 +13,7 @@ export default function MobileOrderBar() {
   return (
     <>
       <div className="h-[calc(6.5rem+env(safe-area-inset-bottom))] lg:hidden" aria-hidden="true" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1c1b19]/10 bg-white px-4 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden" dir={arabic ? 'rtl' : 'ltr'}>
+      <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-[1.5rem] bg-white shadow-[0_-6px_24px_rgba(28,27,25,0.08)] px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden" dir={arabic ? 'rtl' : 'ltr'}>
         <p className="mb-1.5 text-center text-xs text-blue-dark">
           {arabic ? 'توصيل مجاني • الدفع عند الاستلام' : 'Livraison gratuite • Paiement à réception'}
         </p>

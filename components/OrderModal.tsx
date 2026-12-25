@@ -224,9 +224,9 @@ export default function OrderModal() {
 
   return (
     <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-white rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 text-blue-dark">
+      <div className="bg-white rounded-[1.75rem] max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 text-blue-dark">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="font-heading text-2xl font-semibold">
+          <h2 className="font-heading text-2xl font-bold text-blue-bright">
             {step === 'offers'
               ? dict.orderModal.chooseOffer
               : step === 'form'
@@ -249,9 +249,9 @@ export default function OrderModal() {
                 key={offer.id}
                 type="button"
                 onClick={() => handleSelectOffer(offer)}
-                className="w-full flex items-center gap-4 p-3 text-start rounded-[0.625rem] border border-[#1c1b19]/20 hover:border-[#2e4db5] transition-colors"
+                className="w-full flex items-center gap-4 p-3 text-start rounded-2xl border border-[#1c1b19]/20 hover:border-[#2e4db5] transition-colors"
               >
-                <span className="relative w-24 h-24 rounded-md overflow-hidden shrink-0">
+                <span className="relative w-24 h-24 rounded-xl overflow-hidden shrink-0">
                   <Image src={offer.image} alt="" fill sizes="96px" className="object-cover" />
                 </span>
                 <span className="flex-1">
@@ -273,7 +273,7 @@ export default function OrderModal() {
         {step === 'form' && chosenOffer && (
           <div>
             <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[#1c1b19]/15">
-              <div className="relative w-20 h-20 rounded-md overflow-hidden flex-shrink-0">
+              <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
                 <Image src={chosenOffer.image} alt={chosenOffer.title} fill sizes="(max-width: 639px) 80vw, 160px" className="object-cover" />
               </div>
               <div>
@@ -299,7 +299,7 @@ export default function OrderModal() {
                   value={formData.name}
                   onChange={(e) => handleChange('name', e.target.value)}
                   placeholder={dict.orderModal.fullNamePlaceholder}
-                  className="w-full border border-[#1c1b19]/30 rounded-[0.625rem] px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
+                  className="w-full border border-[#1c1b19]/30 rounded-2xl px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
                 />
               </div>
 
@@ -318,7 +318,7 @@ export default function OrderModal() {
                   onChange={(e) => handleChange('phone', e.target.value)}
                   onBlur={() => setPhoneTouched(true)}
                   placeholder={dict.orderModal.phonePlaceholder}
-                  className="w-full border border-[#1c1b19]/30 rounded-[0.625rem] px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
+                  className="w-full border border-[#1c1b19]/30 rounded-2xl px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
                 />
                 {phoneTouched && formData.phone.trim() && !normalizedPhone && (
                   <p className="mt-1 text-sm text-red-600" role="alert">
@@ -339,7 +339,7 @@ export default function OrderModal() {
                   value={formData.city}
                   onChange={(e) => handleChange('city', e.target.value)}
                   placeholder={dict.orderModal.cityPlaceholder}
-                  className="w-full border border-[#1c1b19]/30 rounded-[0.625rem] px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
+                  className="w-full border border-[#1c1b19]/30 rounded-2xl px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
                 />
               </div>
             </div>

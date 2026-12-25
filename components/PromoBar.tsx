@@ -6,7 +6,7 @@ export default function PromoBar() {
   const { dict } = useLocale();
 
   return (
-    <div className="bg-blue-dark text-white text-xs sm:text-sm font-medium py-2.5 px-4 text-center">
+    <div className="bg-white text-blue-bright text-xs sm:text-sm font-medium py-2.5 px-4 text-center">
       {dict.promoBar.text}
     </div>
   );

@@ -91,9 +91,9 @@ export default function PromoStory() {
       <ProductPanel />
       <div
         ref={bottle}
-        className="gift-bottle pointer-events-none absolute z-20 top-[26.5rem] -end-[15%] w-[92%] max-w-[27rem] sm:end-[4%] lg:top-8 lg:end-[6%] lg:max-w-none lg:w-[28rem]"
+        className="gift-bottle pointer-events-none absolute z-20 top-[23.5rem] end-[11%] w-[78%] max-w-[25rem] sm:end-[calc(50%-12.5rem)] lg:top-8 lg:end-[6%] lg:max-w-none lg:w-[28rem]"
       >
-        <Image src="/images/flacon-seul.webp" alt="Flacon Öka DHT Control" width={1160} height={1870} sizes="(max-width: 1023px) 92vw, 450px" className="w-full h-auto" priority />
+        <Image src="/images/flacon-seul.webp" alt="Flacon Öka DHT Control" width={1160} height={1870} sizes="(max-width: 1023px) 78vw, 450px" className="w-full h-auto" priority />
       </div>
     </div>
   );

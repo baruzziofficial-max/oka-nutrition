@@ -15,7 +15,7 @@ export default function WhatsAppButton({ inBar = false }: { inBar?: boolean }) {
       target="_blank"
       rel="noopener noreferrer"
       className={`items-center justify-center ${
-        inBar ? 'flex shrink-0 w-12 h-12 rounded-[0.625rem] border border-[#1c1b19]/25 text-blue-dark' : 'hidden lg:flex fixed bottom-6 end-6 z-40 p-3 rounded-full bg-blue-dark text-white'
+        inBar ? 'flex shrink-0 w-12 h-12 rounded-2xl bg-blue-light text-blue-bright' : 'hidden lg:flex fixed bottom-6 end-6 z-40 p-3 rounded-full bg-blue-bright text-white'
       }`}
       aria-label="Contactez-nous sur WhatsApp"
     >

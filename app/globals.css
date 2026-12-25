@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --color-blue-light: #f3ecdf;
+  --color-blue-light: #efe8dc;
   --color-white: #ffffff;
   --color-blue-bright: #2e4db5;
   --color-blue-dark: #1c1b19;
@@ -41,15 +41,15 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--color-blue-dark);
+  background-color: var(--color-blue-bright);
   color: white;
   font-weight: 600;
   padding: 0.75rem 2rem;
-  border-radius: 0.625rem;
+  border-radius: 1rem;
   transition: background-color 0.2s ease;
 }
 .btn-primary:hover {
-  background-color: var(--color-blue-bright);
+  background-color: #263f97;
 }
 .btn-primary:focus-visible,
 .btn-outline:focus-visible {
@@ -62,7 +62,7 @@ body {
   color: var(--color-blue-dark);
   font-weight: 600;
   padding: 0.75rem 2rem;
-  border-radius: 0.625rem;
+  border-radius: 1rem;
   transition: all 0.3s ease;
 }
 .btn-outline:hover {
@@ -104,15 +104,20 @@ section[id] {
   .text-blue-light { color: var(--color-blue-light); }
   .border-blue-light { border-color: var(--color-blue-light); }
 }
-.font-heading { font-family: var(--font-instrument), system-ui, sans-serif; letter-spacing: -0.035em; }
+.font-heading { font-family: var(--font-poppins), system-ui, sans-serif; letter-spacing: -0.035em; }
 .font-arabic .font-heading { letter-spacing: 0; }
 .font-arabic,
 .font-arabic .font-heading {
   font-family: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
 }
-/* Titres : lettres hautes et étroites. L'arabe garde Cairo, en gras. */
-.font-display { font-family: var(--font-league), 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.005em; text-wrap: balance; }
-.font-arabic .font-display { font-family: var(--font-cairo), sans-serif; font-weight: 800; line-height: 1.25; letter-spacing: 0; font-size: 0.5em; }
+/* Titres : ceux de l'affiche, Poppins gras et bleu. L'arabe garde Cairo, en gras. */
+.font-display { font-family: var(--font-poppins), system-ui, sans-serif; font-weight: 700; color: var(--color-blue-bright); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.font-arabic .font-display { font-family: var(--font-cairo), sans-serif; font-weight: 800; line-height: 1.35; letter-spacing: 0; }
+
+/* Le décor de l'affiche se fond dans le crème de la page sur téléphone. */
+@media (max-width: 1023px) {
+  .scene-fade { mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 94%, transparent); }
+}
 
 /* Le 3e flacon : il part de l'accueil et se pose entre les 2 autres. Le trajet est calculé dans PromoStory. */
 .gift-bottle { transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, -34deg)) scale(var(--s, 1)); will-change: transform; }

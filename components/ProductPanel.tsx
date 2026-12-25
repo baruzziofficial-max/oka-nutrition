@@ -24,31 +24,31 @@ export default function ProductPanel() {
   };
 
   return (
-    <section id="offres" className="bg-white text-blue-dark scroll-mt-16">
+    <section id="offres" className="text-blue-dark scroll-mt-16">
       <div className="mx-auto max-w-6xl lg:px-4 lg:py-20 grid lg:grid-cols-2 lg:gap-16 lg:items-center">
-        <div className="relative aspect-[1449/1300] overflow-hidden bg-blue-light lg:order-2" dir="ltr">
-          <Image src="/images/promo-solo.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 560px" className="object-cover" />
+        <div className="relative aspect-[1449/1620] overflow-hidden lg:rounded-[2rem] lg:order-2" dir="ltr">
+          <Image src="/images/promo-solo.jpg" alt="" fill sizes="(max-width: 1023px) 100vw, 560px" className="scene-fade object-cover" />
           {/* Les 2 flacons achetés. Le 3e arrive de l'accueil (PromoStory). */}
           <Image
             src="/images/promo-duo.jpg"
             alt={selectedId === 'offre-2' ? selected.description : ''}
             fill
             sizes="(max-width: 1023px) 100vw, 560px"
-            className={`object-cover transition-opacity duration-300 ${selectedId === 'offre-2' ? '' : 'opacity-0'}`}
+            className={`scene-fade object-cover transition-opacity duration-300 ${selectedId === 'offre-2' ? '' : 'opacity-0'}`}
           />
-          <div data-gift-slot className="absolute left-[30.02%] top-[13.08%] w-[40.03%] aspect-[1160/1870]">
+          <div data-gift-slot className="absolute left-[30.02%] top-[24.07%] w-[40.03%] aspect-[1160/1870]">
             <div className="gift-shadow absolute left-[12%] bottom-[3.2%] w-[82%] h-[4.5%] rounded-[50%] bg-black/45 blur-[6px]" />
           </div>
           <span
             data-on={selectedId === 'offre-2'}
-            className="gift-badge absolute z-30 left-[41.6%] top-[1%] rounded-full bg-blue-bright text-white w-[16.8%] aspect-square flex flex-col items-center justify-center text-center"
+            className="gift-badge absolute z-30 left-[41.6%] top-[11%] rounded-full bg-blue-bright text-white w-[16.8%] aspect-square flex flex-col items-center justify-center text-center"
           >
             <span dir={locale === 'ar' ? 'rtl' : 'ltr'} className="text-[13px] sm:text-xl lg:text-lg font-semibold leading-tight">{product.gift}</span>
           </span>
         </div>
 
-        <div className="px-5 py-8 lg:p-0">
-          <h2 className="text-6xl lg:text-7xl"><span className="font-display block">{product.name}</span></h2>
+        <div className="px-5 pt-2 pb-8 lg:p-0">
+          <h2 className="text-[2.6rem] lg:text-6xl"><span className="font-display block">{product.name}</span></h2>
           <p className="mt-1 text-base">{product.type}</p>
           <p className="mt-4 text-base leading-relaxed">
             {dict.hero.formulaSummary}{' '}
@@ -63,8 +63,8 @@ export default function ProductPanel() {
                 return (
                   <label
                     key={o.id}
-                    className={`flex items-center gap-4 rounded-[0.625rem] border p-4 cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#1c1b19] ${
-                      active ? 'border-[#2e4db5] ring-1 ring-[#2e4db5]' : 'border-[#1c1b19]/20'
+                    className={`flex items-center gap-4 rounded-[1.25rem] border-2 bg-white p-4 cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#1c1b19] ${
+                      active ? 'border-[#2e4db5]' : 'border-transparent'
                     }`}
                   >
                     <input type="radio" name="cure" value={o.id} checked={active} onChange={() => setSelectedId(o.id)} className="w-5 h-5 shrink-0 accent-[#2e4db5]" />
@@ -73,7 +73,7 @@ export default function ProductPanel() {
                       <span className="block text-sm">{o.detail}</span>
                     </span>
                     <span dir="ltr" className="text-end">
-                      <span className="block font-semibold text-lg whitespace-nowrap">{o.price} DH</span>
+                      <span className="block font-bold text-lg text-blue-bright whitespace-nowrap">{o.price} DH</span>
                       <s className="block text-sm text-[#1c1b19]/70 whitespace-nowrap">{OLD_PRICES[o.id]} DH</s>
                     </span>
                   </label>

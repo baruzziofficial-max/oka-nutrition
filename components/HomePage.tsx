@@ -19,7 +19,7 @@ const OrderModal = dynamic(() => import('@/components/OrderModal'), { ssr: false
 
 export default function HomePage() {
   return (
-    <>
+    <div className="bg-blue-light">
       <TikTokPixel />
       <MetaPixel />
       <PromoBar />
@@ -36,6 +36,6 @@ export default function HomePage() {
       <OrderModal />
       <WhatsAppButton />
       <MobileOrderBar />
-    </>
+    </div>
   );
 }
