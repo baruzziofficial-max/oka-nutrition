@@ -12,6 +12,7 @@ import MetaPixel from '@/components/MetaPixel';
 
 const Benefits = dynamic(() => import('@/components/Benefits'));
 const Formula = dynamic(() => import('@/components/Formula'));
+const Routine = dynamic(() => import('@/components/Routine'));
 const Reviews = dynamic(() => import('@/components/Reviews'));
 const FAQ = dynamic(() => import('@/components/FAQ'));
 const Footer = dynamic(() => import('@/components/Footer'));
@@ -29,6 +30,7 @@ export default function HomePage() {
         <ProductPanel />
         <Formula />
         <Benefits />
+        <Routine />
         <Reviews />
         <FAQ />
       </main>

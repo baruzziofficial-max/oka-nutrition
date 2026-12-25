@@ -104,7 +104,7 @@ section[id] {
   .text-blue-light { color: var(--color-blue-light); }
   .border-blue-light { border-color: var(--color-blue-light); }
 }
-.font-heading { font-family: var(--font-poppins), system-ui, sans-serif; letter-spacing: -0.03em; }
+.font-heading { font-family: var(--font-instrument), system-ui, sans-serif; letter-spacing: -0.035em; }
 .font-arabic .font-heading { letter-spacing: 0; }
 .font-arabic,
 .font-arabic .font-heading {

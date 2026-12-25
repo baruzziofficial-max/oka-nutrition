@@ -8,7 +8,7 @@ export default function Reviews() {
   const { dict } = useLocale();
 
   return (
-    <section id="avis" className="bg-blue-light text-blue-dark py-16 lg:py-24">
+    <section id="avis" className="bg-white text-blue-dark py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 lg:px-4">
         <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-balance">{dict.reviews.heading}</h2>
         <p className="mt-3 text-base">{dict.reviews.ratingBadge}</p>
@@ -17,7 +17,7 @@ export default function Reviews() {
           {dict.reviews.items.map((review) => {
             const arabic = isArabic(review.text);
             return (
-              <figure key={review.name} className="shrink-0 w-[82%] md:w-auto snap-start bg-white rounded-[0.625rem] p-6 flex flex-col">
+              <figure key={review.name} className="shrink-0 w-[82%] md:w-auto snap-start border border-[#1c1b19]/15 rounded-[0.625rem] p-6 flex flex-col">
                 <div className="text-blue-dark text-sm tracking-widest" role="img" aria-label="5/5">★★★★★</div>
                 <blockquote lang={arabic ? 'ar' : undefined} dir={arabic ? 'rtl' : 'ltr'} className={`mt-3 text-base leading-relaxed ${arabic ? 'font-arabic' : ''}`}>
                   {review.text}

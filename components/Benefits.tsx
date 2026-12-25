@@ -17,10 +17,6 @@ export default function Benefits() {
             </div>
           ))}
         </div>
-        <div className="mt-12 lg:mt-16 pt-12 lg:pt-16 border-t border-[#1c1b19]/15 grid lg:grid-cols-2 gap-4 lg:gap-16">
-          <h2 className="font-heading text-3xl lg:text-4xl font-semibold">{dict.hero.routineHeading}</h2>
-          <p className="text-base lg:text-lg leading-relaxed">{dict.faq.items[1].a}</p>
-        </div>
       </div>
     </section>
   );

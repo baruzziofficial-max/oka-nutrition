@@ -7,6 +7,6 @@ export const OLD_PRICES: Record<Offer['id'], number> = {
 };
 
 export const OFFER_IMAGES: Record<Offer['id'], string> = {
-  'offre-1': '/images/pack-1-mois.jpg',
-  'offre-2': '/images/pack-3-mois.jpg',
+  'offre-1': '/images/cure-1-mois.jpg',
+  'offre-2': '/images/cure-3-mois.jpg',
 };

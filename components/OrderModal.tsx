@@ -223,10 +223,10 @@ export default function OrderModal() {
       : 'Livraison gratuite • Paiement à la réception';
 
   return (
-    <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8">
+    <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+      <div className="bg-white rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 md:p-8 text-blue-dark">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-blue-dark">
+          <h2 className="font-heading text-2xl font-semibold">
             {step === 'offers'
               ? dict.orderModal.chooseOffer
               : step === 'form'
@@ -235,7 +235,7 @@ export default function OrderModal() {
           </h2>
           <button
             onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 text-3xl leading-none"
+            className="w-11 h-11 -me-2 shrink-0 text-3xl font-light leading-none"
             aria-label={locale === 'ar' ? 'إغلاق' : 'Fermer'}
           >
             ×
@@ -243,59 +243,54 @@ export default function OrderModal() {
         </div>
 
         {step === 'offers' && (
-          <div className="space-y-6">
+          <div className="space-y-3">
             {offers.map((offer) => (
-              <div
+              <button
                 key={offer.id}
-                className={`flex flex-col sm:flex-row items-center gap-6 p-4 rounded-2xl border-2 transition-all ${
-                  selectedOffer?.id === offer.id
-                    ? 'border-blue-bright bg-blue-light'
-                    : 'border-gray-100 hover:border-blue-bright/50'
-                }`}
+                type="button"
+                onClick={() => handleSelectOffer(offer)}
+                className="w-full flex items-center gap-4 p-3 text-start rounded-[0.625rem] border border-[#1c1b19]/20 hover:border-[#2e4db5] transition-colors"
               >
-                <div className="relative w-full aspect-[10/9] sm:w-40 rounded-xl overflow-hidden flex-shrink-0">
-                  <Image src={offer.image} alt={offer.title} fill sizes="(max-width: 639px) 80vw, 160px" className="object-cover" />
-                </div>
-                <div className="flex-1 text-center sm:text-start">
-                  <span className="inline-block bg-blue-bright text-white text-xs font-bold px-3 py-1 rounded-full mb-1">
-                    {offer.badge}
+                <span className="relative w-24 h-24 rounded-md overflow-hidden shrink-0">
+                  <Image src={offer.image} alt="" fill sizes="96px" className="object-cover" />
+                </span>
+                <span className="flex-1">
+                  <span className="block text-lg font-semibold">{offer.id === 'offre-2' ? dict.hero.product.months3 : dict.hero.product.months1}</span>
+                  <span className="block text-sm">{offer.id === 'offre-2' ? dict.hero.product.detail3 : dict.hero.product.detail1}</span>
+                  <span className="mt-1 block" dir="ltr">
+                    <span className="font-semibold">{offer.price} DH</span>{' '}
+                    <s className="text-sm text-[#1c1b19]/70">{OLD_PRICES[offer.id]} DH</s>
                   </span>
-                  <h3 className="text-xl font-bold text-blue-dark">{offer.title}</h3>
-                  <p className="text-gray-600">{offer.description}</p>
-                  <p className="text-2xl font-extrabold text-blue-bright mt-1" dir="ltr">{offer.price} DH <s className="text-base font-medium text-[#1c1b19]/75">{OLD_PRICES[offer.id]} DH</s></p>
-                </div>
-                <button
-                  onClick={() => handleSelectOffer(offer)}
-                  className="btn-primary text-sm py-2 px-6 whitespace-nowrap"
-                >
-                  {dict.orderModal.commander}
-                </button>
-              </div>
+                </span>
+                <svg className="w-5 h-5 shrink-0 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             ))}
           </div>
         )}
 
         {step === 'form' && chosenOffer && (
           <div>
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-blue-light mb-4">
-              <div className="relative w-20 h-[4.5rem] rounded-lg overflow-hidden flex-shrink-0">
+            <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[#1c1b19]/15">
+              <div className="relative w-20 h-20 rounded-md overflow-hidden flex-shrink-0">
                 <Image src={chosenOffer.image} alt={chosenOffer.title} fill sizes="(max-width: 639px) 80vw, 160px" className="object-cover" />
               </div>
               <div>
-                <p className="font-bold text-blue-dark">{chosenOffer.title}</p>
-                <p className="text-sm text-gray-600">{chosenOffer.description}</p>
-                <p className="font-extrabold text-blue-bright" dir="ltr">{chosenOffer.price} DH <s className="text-sm font-medium text-[#1c1b19]/75">{OLD_PRICES[chosenOffer.id]} DH</s></p>
+                <p className="font-semibold">{chosenOffer.title}</p>
+                <p className="text-sm">{chosenOffer.description}</p>
+                <p className="mt-1 font-semibold" dir="ltr">{chosenOffer.price} DH <s className="text-sm font-medium text-[#1c1b19]/75">{OLD_PRICES[chosenOffer.id]} DH</s></p>
               </div>
             </div>
 
-            <div className="mb-5 rounded-xl border border-blue-bright/20 bg-blue-light/50 px-4 py-3 text-center text-sm font-semibold text-blue-dark">
+            <div className="mb-5 text-sm leading-relaxed">
               {reassurance}
-              <span className="block font-medium">{dict.hero.delay}</span>
+              <span className="block">{dict.hero.delay}</span>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-sm font-semibold text-blue-dark mb-1">
+                <label className="block text-sm font-medium mb-1.5">
                   {dict.orderModal.fullName}
                 </label>
                 <input
@@ -304,12 +299,12 @@ export default function OrderModal() {
                   value={formData.name}
                   onChange={(e) => handleChange('name', e.target.value)}
                   placeholder={dict.orderModal.fullNamePlaceholder}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-bright"
+                  className="w-full border border-[#1c1b19]/30 rounded-[0.625rem] px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-blue-dark mb-1">
+                <label className="block text-sm font-medium mb-1.5">
                   {dict.orderModal.phone}
                 </label>
                 <input
@@ -323,7 +318,7 @@ export default function OrderModal() {
                   onChange={(e) => handleChange('phone', e.target.value)}
                   onBlur={() => setPhoneTouched(true)}
                   placeholder={dict.orderModal.phonePlaceholder}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-bright"
+                  className="w-full border border-[#1c1b19]/30 rounded-[0.625rem] px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
                 />
                 {phoneTouched && formData.phone.trim() && !normalizedPhone && (
                   <p className="mt-1 text-sm text-red-600" role="alert">
@@ -335,7 +330,7 @@ export default function OrderModal() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-blue-dark mb-1">
+                <label className="block text-sm font-medium mb-1.5">
                   {dict.orderModal.city}
                 </label>
                 <input
@@ -344,12 +339,12 @@ export default function OrderModal() {
                   value={formData.city}
                   onChange={(e) => handleChange('city', e.target.value)}
                   placeholder={dict.orderModal.cityPlaceholder}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-bright"
+                  className="w-full border border-[#1c1b19]/30 rounded-[0.625rem] px-4 py-3 text-base focus:outline-2 focus:outline-[#2e4db5] focus:border-transparent"
                 />
               </div>
             </div>
 
-            <p className="mt-3 text-center text-xs text-gray-500">
+            <p className="mt-3 text-sm text-[#1c1b19]/75">
               {locale === 'ar'
                 ? 'سيتم تأكيد عنوان التوصيل معك قبل الإرسال.'
                 : 'Ton adresse de livraison sera confirmée avec toi avant expédition.'}
@@ -382,12 +377,15 @@ export default function OrderModal() {
 
         {step === 'success' && (
           <div className="text-center py-6">
-            <p className="text-5xl mb-4">✅</p>
-            <p className="text-gray-700">{dict.orderModal.orderReceivedMessage}</p>
-            <p className="mt-3 text-sm font-medium text-gray-500">
+            <svg className="w-12 h-12 mx-auto mb-4 text-blue-bright" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M7.5 12.5l3 3 6-6.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p className="">{dict.orderModal.orderReceivedMessage}</p>
+            <p className="mt-3 text-sm font-medium text-[#1c1b19]/75">
               {locale === 'ar'
                 ? 'سنتواصل معك لتأكيد الطلب وعنوان التوصيل قبل الإرسال.'
-                : 'Nous vous contacterons pour confirmer la commande et l’adresse avant expédition.'}
+                : 'Nous te contacterons pour confirmer la commande et l’adresse avant expédition.'}
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <button onClick={handleClose} className="btn-primary py-3 px-10">
@@ -401,7 +399,7 @@ export default function OrderModal() {
         )}
 
         {step === 'offers' && (
-          <p className="mt-6 text-center text-sm text-gray-500">{dict.orderModal.selectPrompt}</p>
+          <p className="mt-6 text-center text-sm text-[#1c1b19]/75">{dict.orderModal.selectPrompt}</p>
         )}
       </div>
     </div>
