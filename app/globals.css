@@ -3,7 +3,7 @@
 :root {
   --color-blue-light: #f3ecdf;
   --color-white: #ffffff;
-  --color-blue-bright: #1a4bff;
+  --color-blue-bright: #3b5abe;
   --color-blue-dark: #1c1b19;
 }
 
@@ -22,9 +22,9 @@ body {
 }
 
 @keyframes pulse-blue {
-  0% { box-shadow: 0 0 0 0 rgba(26,75,255,0.45); }
-  70% { box-shadow: 0 0 0 15px rgba(26,75,255,0); }
-  100% { box-shadow: 0 0 0 0 rgba(26,75,255,0); }
+  0% { box-shadow: 0 0 0 0 rgba(59,90,190,0.45); }
+  70% { box-shadow: 0 0 0 15px rgba(59,90,190,0); }
+  100% { box-shadow: 0 0 0 0 rgba(59,90,190,0); }
 }
 .animate-pulse-blue {
   animation: pulse-blue 2s infinite;
