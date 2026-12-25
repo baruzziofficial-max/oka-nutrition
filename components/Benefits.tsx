@@ -13,7 +13,7 @@ export default function Benefits() {
         <div className="relative mx-auto w-full max-w-[30rem] pe-5 pt-5">
           <div className="absolute inset-y-0 end-0 start-5 rounded-t-full bg-blue-bright" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-[#dcd6cc]">
-            <Image src="/images/homme-flacon.jpg" alt="Homme tenant un flacon Öka DHT Control" fill sizes="(max-width: 1023px) 90vw, 460px" className="object-cover object-[42%_50%]" />
+            <Image src="/images/homme-video.jpg" alt="Homme tenant un flacon Öka DHT Control" fill sizes="(max-width: 1023px) 90vw, 460px" className="object-cover object-center" />
           </div>
         </div>
         <div>
