@@ -21,10 +21,7 @@ export default function Results() {
         </div>
         <div>
           <h2 className="hidden md:block mb-8 font-heading text-5xl font-bold text-balance">{dict.results.heading}</h2>
-          <blockquote>
-            <p className="font-heading text-xl md:text-2xl font-semibold leading-snug">{dict.results.testimonial.text}</p>
-            <footer className="mt-4 text-base font-medium">{dict.results.testimonial.name}</footer>
-          </blockquote>
+          <p className="text-lg md:text-xl leading-relaxed">{dict.faq.items[1].a}</p>
         </div>
       </div>
     </section>

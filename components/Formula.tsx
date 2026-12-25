@@ -22,6 +22,7 @@ export default function Formula() {
               </div>
             ))}
           </dl>
+          <p className="mt-5 rounded-2xl bg-blue-light px-5 py-4 text-base font-medium">{dict.formula.posology}</p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[20rem] md:max-w-md aspect-[4/5]">

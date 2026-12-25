@@ -21,7 +21,7 @@ export const fr: Dictionary = {
     problem: 'Chute de cheveux ?',
     delay: 'Livré en 24 à 48 h ouvrées, selon la ville',
     insteadOf: 'au lieu de',
-    savings: 'Tu économises 248 DH',
+    savings: '3 × 199 DH = 597 DH. Tu économises 248 DH.',
     packs: {
       offre2: { title: 'Cure recommandée', badge: '1 mois offert', description: '3 flacons : 2 achetés + 1 offert' },
       offre1: { title: 'Cure 1 mois', badge: '', description: '1 flacon, 60 gélules' },
@@ -47,10 +47,9 @@ export const fr: Dictionary = {
     heading: 'La force de DHT Control',
     headingHighlight: '',
     mobileSubtitle: '6 actifs sélectionnés pour soutenir la force, la densité et la santé du cheveu.',
-    lead: 'Pourquoi ces 6 actifs ?',
-    body: 'Chaque actif a été sélectionné pour jouer un rôle complémentaire dans le maintien de cheveux forts et en bonne santé.',
     tags: 'DHT · Force · Densité · Épaisseur · Protection',
     ingredients: 'Avec notamment Saw Palmetto, L-Cystéine, L-Méthionine, Zinc, Sélénium et Vitamine D3.',
+    posology: '2 gélules par jour, de préférence le matin, au cours d’un repas. 1 flacon = 1 mois.',
     perServing: 'Par 2 gélules',
     composition: [
       { name: 'Saw Palmetto', amount: '300 mg' },
@@ -81,18 +80,7 @@ export const fr: Dictionary = {
     before: 'AVANT',
     after: 'APRÈS',
     caption: "Résultats constatés après 3 mois d'utilisation",
-    efficacyLabel: "d'efficacité constatée",
     note: 'Les résultats peuvent varier d’une personne à l’autre.',
-    testimonial: {
-      text: "Après 6 mois avec DHT Control, la différence est vraiment visible. Ma zone frontale s'est densifiée et je reçois plein de compliments sur mes cheveux.",
-      name: 'Amine K., 34 ans',
-    },
-    stats: [
-      { label: 'Clients satisfaits', value: '250+' },
-      { label: 'Efficacité constatée', value: '95%' },
-      { label: 'Livraison en 48h', value: '100%' },
-      { label: 'Retour clients positifs', value: '4.7/5' },
-    ],
   },
   reviews: {
     heading: 'Ils ont retrouvé confiance',
@@ -103,6 +91,7 @@ export const fr: Dictionary = {
       { name: 'Mehdi S.', text: 'جربت عدة منتجات، وهذا المنتج هو الوحيد الذي نجح فعلاً.' },
       { name: 'Hamza R.', text: "ahsn haja saraha produit li nf3ni bzaf makntsh kantsna had difference " },
       { name: 'marouan O.', text: 'تغيير حقيقي خلال أسابيع قليلة. شعر أقوى وتساقط أقل عند الغسل.' },
+      { name: 'Amine K., 34 ans', text: "Après 6 mois avec DHT Control, la différence est vraiment visible. Ma zone frontale s'est densifiée et je reçois plein de compliments sur mes cheveux." },
     ],
   },
   faq: {

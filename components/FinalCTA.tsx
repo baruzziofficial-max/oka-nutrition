@@ -17,6 +17,7 @@ export default function FinalCTA() {
           <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight text-balance">{dict.finalCta.heading}</h2>
           <p className="mt-3 mb-5 text-base md:text-lg">{dict.finalCta.body}</p>
           <Price offerId="offre-2" price={349} insteadOf={dict.hero.insteadOf} className="text-5xl text-blue-bright" />
+          <p className="mt-2 text-sm font-medium">{dict.hero.savings}</p>
           <button type="button" onClick={() => openModal()} className="btn-primary mt-7 min-h-13 !px-9">
             {dict.finalCta.cta}
           </button>

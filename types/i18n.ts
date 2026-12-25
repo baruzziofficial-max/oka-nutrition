@@ -40,10 +40,9 @@ export type Dictionary = {
     heading: string;
     headingHighlight: string;
      mobileSubtitle: string;
-    lead: string;
-    body: string;
     tags: string;
     ingredients: string;
+    posology: string;
     perServing: string;
     composition: { name: string; amount: string }[];
   };
@@ -67,10 +66,7 @@ export type Dictionary = {
     before: string;
     after: string;
     caption: string;
-    efficacyLabel: string;
     note: string;
-    testimonial: { text: string; name: string };
-    stats: { label: string; value: string }[];
   };
   reviews: {
     heading: string;

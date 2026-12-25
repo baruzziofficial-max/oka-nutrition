@@ -21,7 +21,7 @@ export const ar: Dictionary = {
     problem: 'تساقط الشعر؟',
     delay: 'التوصيل خلال 24 إلى 48 ساعة عمل، حسب المدينة',
     insteadOf: 'بدلاً من',
-    savings: 'توفر 248 درهم',
+    savings: '3 × 199 درهم = 597 درهم. توفر 248 درهم.',
     packs: {
       offre2: { title: 'العلاج الموصى به', badge: 'شهر مجاني', description: '3 عبوات 2+1' },
       offre1: { title: 'علاج شهر واحد', badge: '', description: 'عبوة واحدة — شهر' },
@@ -47,10 +47,9 @@ export const ar: Dictionary = {
     heading: 'قوة DHT Control',
     headingHighlight: '',
     mobileSubtitle: '6 مكونات فعالة مختارة لدعم قوة الشعر وكثافته وصحته.',
-    lead: 'لماذا هذه المكونات الـ 6؟',
-    body: 'تم اختيار كل مكون ليؤدي دورًا مكملاً في الحفاظ على شعر قوي وصحي.',
     tags: 'DHT · القوة · الكثافة · السماكة · الحماية',
     ingredients: 'تحتوي على Saw Palmetto، L-Cystéine، L-Méthionine، الزنك، السيلينيوم وفيتامين D3.',
+    posology: 'كبسولتان في اليوم، ويفضل صباحًا مع وجبة. عبوة واحدة = شهر واحد.',
     perServing: 'لكل كبسولتين',
     composition: [
       { name: 'Saw Palmetto', amount: '300 mg' },
@@ -81,18 +80,7 @@ export const ar: Dictionary = {
     before: 'قبل',
     after: 'بعد',
     caption: 'نتائج ملحوظة بعد 3 أشهر من الاستخدام',
-    efficacyLabel: 'نسبة الفعالية الملحوظة',
     note: 'قد تختلف النتائج من شخص لآخر.',
-    testimonial: {
-      text: 'بعد 6  أشهر من استخدام DHT Control، الفرق واضح جدًا. منطقة مقدمة الرأس أصبحت أكثف وأتلقى الكثير من الإطراءات على شعري.',
-      name: 'أمين ك.، 34 سنة',
-    },
-    stats: [
-      { label: 'عملاء راضون', value: '+250' },
-      { label: 'فعالية ملحوظة', value: '95%' },
-      { label: 'توصيل خلال 48 ساعة', value: '100%' },
-      { label: 'تقييمات إيجابية', value: '4.7/5' },
-    ],
   },
   reviews: {
     heading: 'استعادوا ثقتهم بأنفسهم',
@@ -103,6 +91,7 @@ export const ar: Dictionary = {
       { name: 'Mehdi S.', text: 'جربت عدة منتجات، وهذا المنتج هو الوحيد الذي نجح فعلاً.' },
       { name: 'Hamza R.', text: "ahsn haja saraha produit li nf3ni bzaf makntsh kantsna had difference " },
       { name: 'marouan O.', text: 'تغيير حقيقي خلال أسابيع قليلة. شعر أقوى وتساقط أقل عند الغسل.' },
+      { name: 'أمين ك.، 34 سنة', text: 'بعد 6  أشهر من استخدام DHT Control، الفرق واضح جدًا. منطقة مقدمة الرأس أصبحت أكثف وأتلقى الكثير من الإطراءات على شعري.' },
     ],
   },
   faq: {
