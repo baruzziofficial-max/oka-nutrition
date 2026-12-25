@@ -22,7 +22,8 @@ export default function PromoStory() {
     const wrap = root.current;
     const el = bottle.current;
     const slot = wrap?.querySelector<HTMLElement>('[data-gift-slot]');
-    if (!wrap || !el || !slot) return;
+    const offer = wrap?.querySelector<HTMLElement>('[data-offer]');
+    if (!wrap || !el || !slot || !offer) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
@@ -37,8 +38,11 @@ export default function PromoStory() {
         x: s.left - w.left + s.width / 2 - (el.offsetLeft + el.offsetWidth / 2),
         y: s.top - w.top + s.height / 2 - (el.offsetTop + el.offsetHeight / 2),
         scale: s.width / el.offsetWidth,
-        // Posé quand le flacon arrive un peu au-dessus du milieu de l'écran.
-        end: Math.max(1, s.top + window.scrollY + s.height / 2 - window.innerHeight * 0.45),
+        // Posé un peu au-dessus du milieu de l'écran, et toujours avec l'offre visible sous l'en-tête.
+        end: Math.max(
+          1,
+          Math.min(s.top + s.height / 2 - window.innerHeight * 0.45, offer.getBoundingClientRect().top - 76) + window.scrollY,
+        ),
       };
     };
 
@@ -91,7 +95,7 @@ export default function PromoStory() {
       <ProductPanel />
       <div
         ref={bottle}
-        className="gift-bottle pointer-events-none absolute z-20 top-[23.5rem] end-[11%] w-[78%] max-w-[25rem] sm:end-[calc(50%-12.5rem)] lg:top-8 lg:end-[6%] lg:max-w-none lg:w-[28rem]"
+        className="gift-bottle pointer-events-none absolute z-20 top-[18.5rem] end-[11%] w-[78%] max-w-[25rem] sm:end-[calc(50%-12.5rem)] lg:top-8 lg:end-[6%] lg:max-w-none lg:w-[28rem]"
       >
         <Image src="/images/flacon-seul.webp" alt="Flacon Öka DHT Control" width={1160} height={1870} sizes="(max-width: 1023px) 78vw, 450px" className="w-full h-auto" priority />
       </div>
