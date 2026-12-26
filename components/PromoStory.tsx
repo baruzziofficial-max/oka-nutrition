@@ -32,13 +32,16 @@ export default function PromoStory() {
     const measure = () => {
       const w = wrap.getBoundingClientRect();
       const s = slot.getBoundingClientRect();
+      const badge = wrap.querySelector<HTMLElement>('[data-gift-badge]');
+      // offsetTop ignore l'animation d'apparition de la pastille.
+      const badgeTop = badge?.parentElement ? badge.parentElement.getBoundingClientRect().top + badge.offsetTop : Infinity;
       // offsetLeft / offsetTop ignorent la transformation en cours.
       path = {
         x: s.left - w.left + s.width / 2 - (el.offsetLeft + el.offsetWidth / 2),
         y: s.top - w.top + s.height / 2 - (el.offsetTop + el.offsetHeight / 2),
         scale: s.width / el.offsetWidth,
-        // Posé un peu au-dessus du milieu de l'écran, avec l'offre visible juste en dessous.
-        end: Math.max(1, s.top + window.scrollY + s.height / 2 - window.innerHeight * 0.44),
+        // Posé un peu au-dessus du milieu de l'écran, et toujours avant que « 1 offert » passe sous l'en-tête.
+        end: Math.max(1, window.scrollY + Math.min(s.top + s.height / 2 - window.innerHeight * 0.44, badgeTop - 96)),
       };
     };
 

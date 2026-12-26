@@ -41,6 +41,7 @@ export default function ProductPanel() {
               <div className="gift-shadow absolute left-[12%] bottom-[3.2%] w-[82%] h-[4.5%] rounded-[50%] bg-black/45 blur-[6px]" />
             </div>
             <span
+              data-gift-badge
               data-on={selectedId === 'offre-2'}
               className="gift-badge absolute z-30 left-[41.6%] top-[11%] rounded-full bg-blue-bright text-white w-[16.8%] aspect-square flex flex-col items-center justify-center text-center"
             >
@@ -49,26 +50,26 @@ export default function ProductPanel() {
           </div>
 
           {/* L'offre, juste sous les flacons. Elle suit la cure choisie. */}
-          <div className="relative z-10 px-5 lg:px-0 -mt-3 lg:mt-5 text-center" aria-live="polite">
-            <div className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-4 lg:py-5 flex items-center justify-center gap-4 lg:gap-6">
-              <strong dir="ltr" className="text-[2.6rem] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
-              <span className="text-start text-[0.9rem] lg:text-base font-semibold leading-snug">
+          <div className="relative z-10 px-5 lg:px-0 -mt-[17%] lg:mt-5 text-center" aria-live="polite">
+            <div className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-3.5 lg:py-5 flex items-center justify-center gap-3 min-[380px]:gap-4 lg:gap-6">
+              <strong dir="ltr" className="text-[clamp(2rem,10.4vw,2.6rem)] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
+              <span className="text-start whitespace-nowrap text-[clamp(0.78rem,3.7vw,0.9rem)] lg:text-base font-semibold leading-snug">
                 <span className="block">{product.insteadOf} <s dir="ltr" className="inline-block font-medium text-white/80">{OLD_PRICES[selected.id]} DH</s></span>
                 <span className="block">{selectedId === 'offre-2' ? product.deal : product.capsules}</span>
               </span>
             </div>
-            <p className="mt-2.5 text-sm lg:text-base font-medium text-blue-bright">{product.reassure}</p>
+            <p className="mt-2 text-sm lg:text-base font-medium text-blue-bright">{product.reassure}</p>
           </div>
         </div>
 
-        <div className="px-5 pt-9 pb-8 lg:p-0">
-          <h2 id="cure" className="text-[2.1rem] lg:text-6xl"><span className="font-display block">{dict.hero.chooseCure}</span></h2>
+        <div className="px-5 pt-5 pb-8 lg:p-0">
+          <h2 id="cure" className="text-[1.75rem] lg:text-6xl"><span className="font-display block">{dict.hero.chooseCure}</span></h2>
 
-          <div role="radiogroup" aria-labelledby="cure" className="mt-4 lg:mt-7 grid grid-cols-2 gap-3">
+          <div role="radiogroup" aria-labelledby="cure" className="mt-3 lg:mt-7 grid grid-cols-2 gap-3">
             {options.map((o) => (
               <label
                 key={o.id}
-                className={`flex items-center gap-3 rounded-[1.25rem] border-2 bg-white p-4 cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#1c1b19] ${
+                className={`flex items-center gap-3 rounded-[1.25rem] border-2 bg-white px-4 py-2.5 lg:py-4 cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#1c1b19] ${
                   o.id === selectedId ? 'border-[#2e4db5]' : 'border-transparent'
                 }`}
               >
@@ -81,7 +82,7 @@ export default function ProductPanel() {
             ))}
           </div>
 
-          <button type="button" data-order onClick={order} className="btn-primary mt-4 w-full min-h-13">
+          <button type="button" data-order onClick={order} className="btn-primary mt-3 lg:mt-4 w-full min-h-13">
             {product.order}
           </button>
 
