@@ -12,6 +12,7 @@ import MetaPixel from '@/components/MetaPixel';
 const Benefits = dynamic(() => import('@/components/Benefits'));
 const Formula = dynamic(() => import('@/components/Formula'));
 const Routine = dynamic(() => import('@/components/Routine'));
+const VideoTiles = dynamic(() => import('@/components/VideoTiles'));
 const Reviews = dynamic(() => import('@/components/Reviews'));
 const FAQ = dynamic(() => import('@/components/FAQ'));
 const Footer = dynamic(() => import('@/components/Footer'));
@@ -29,6 +30,7 @@ export default function HomePage() {
         <Benefits />
         <Formula />
         <Routine />
+        <section className="pt-2 pb-4 lg:pt-8 lg:pb-4"><VideoTiles /></section>
         <Reviews />
         <FAQ />
       </main>
