@@ -160,10 +160,10 @@ section[id] {
 /* La gélule de la formule : fermée et penchée, puis droite et ouverte sur les 6 actifs. */
 .capsule-shell { width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) 0.35s, width 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s, height 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s; }
 .capsule-body, .capsule-cap {
-  background: linear-gradient(90deg, #d6cd8c, #e8e0a4 9%, #f2ecb8 20%, #fcfae0 29%, #f5f0c2 40%, #f2ecb6 74%, #e6dea2 91%, #d2c986);
+  background: linear-gradient(90deg, #d3ccad, #e6e0c6 9%, #f4f0dc 20%, #fffef6 29%, #f8f5e6 40%, #f4f0dc 74%, #e4dec3 91%, #cec7a7);
 }
 .capsule-body { border-radius: 0 0 10rem 10rem; }
-.capsule-cap { height: 10.6rem; border-radius: 10rem 10rem 0.3rem 0.3rem; box-shadow: 0 2px 0 #c9c087, 0 7px 9px -3px rgb(90 80 30 / 0.28); transition: height 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s; }
+.capsule-cap { height: 10.6rem; border-radius: 10rem 10rem 0.3rem 0.3rem; box-shadow: 0 2px 0 #c5bd9c, 0 7px 9px -3px rgb(90 80 30 / 0.28); transition: height 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s; }
 .capsule-shell { filter: drop-shadow(0 14px 14px rgb(70 60 25 / 0.2)); }
 .capsule-item { transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(1.45s + var(--n) * 0.32s), opacity 0.25s ease calc(1.45s + var(--n) * 0.32s); }
 .capsule[data-capsule='closed'] .capsule-shell { width: 8.6rem; height: 20rem; transform: rotate(28deg); transition: none; }
