@@ -9,7 +9,7 @@ export default function Benefits() {
 
   return (
     <section className="text-blue-dark">
-      <div className="mx-auto max-w-6xl px-5 lg:px-4 pt-10 pb-2 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 lg:items-center">
+      <div className="mx-auto max-w-6xl px-5 lg:px-4 pt-10 pb-8 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 lg:items-center">
         {/* L'arche de l'affiche : une blanche derrière, la vidéo de la marque devant. */}
         <div className="relative mx-auto w-full max-w-[30rem] pe-5 pt-5">
           <div className="absolute inset-y-0 end-0 start-5 rounded-t-full bg-white" aria-hidden="true" />

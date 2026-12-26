@@ -42,7 +42,7 @@ export type Dictionary = {
     watch: string;
     videoLabel: string;
     heading: string;
-    items: string[];
+    items: { label: string; desc: string }[];
   };
   formula: {
     heading: string;

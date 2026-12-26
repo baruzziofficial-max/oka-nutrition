@@ -62,9 +62,9 @@ export const fr: Dictionary = {
     videoLabel: 'Vidéo : DHT Control expliqué en 35 secondes',
     heading: 'Une formule, trois actions',
     items: [
-      'Freine la chute',
-      'Augmente la densité',
-      'Renforce les cheveux',
+      { label: 'Freine la chute', desc: 'Agit sur les récepteurs responsables de la chute de cheveux.' },
+      { label: 'Augmente la densité', desc: 'Stimule les follicules capillaires pour une chevelure plus fournie.' },
+      { label: 'Renforce les cheveux', desc: 'Apporte les nutriments essentiels à la vitalité du cheveu.' },
     ],
   },
   formula: {

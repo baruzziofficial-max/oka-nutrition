@@ -117,12 +117,22 @@ export default function HairStory() {
       const dy = t >= GATHER && !last ? 18 * (1 - back) : 22 * (1 - enter) - (last ? 0 : 10 * leave);
       card.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(1 + (big - 1) * (1 - place)).toFixed(4)})`;
       card.style.opacity = alpha.toFixed(3);
-      // Le titre arrive juste après son dessin.
-      const title = card.querySelector<HTMLElement>('[data-title]');
-      const words = t >= GATHER && !last ? ease((t - GATHER - 0.55 - n * 0.27) / 0.6) : ease((t - STARTS[n] - 0.35) / 0.55);
-      if (title) {
-        title.style.opacity = words.toFixed(3);
-        title.style.transform = `translateY(${(12 * (1 - words)).toFixed(2)}px)`;
+      // Sur la ligne, le texte de chaque arche arrive juste après son dessin.
+      const words = ease((t - GATHER - 0.55 - n * 0.27) / 0.6);
+      const text = card.querySelector<HTMLElement>('[data-text]');
+      if (text) {
+        text.style.opacity = words.toFixed(3);
+        text.style.transform = `translateY(${(12 * (1 - words)).toFixed(2)}px)`;
+      }
+      // Quand l'action est seule, son texte est centré sous la grande arche.
+      const solo = el.querySelectorAll<HTMLElement>('[data-solo]')[n];
+      const arch = card.firstElementChild as HTMLElement | null;
+      if (solo && arch) {
+        const come = ease((t - STARTS[n] - 0.35) / 0.55);
+        const go = last ? smooth((t - GATHER) / 0.3) : leave;
+        solo.style.top = `${(card.offsetTop + arch.offsetHeight * big + 16).toFixed(1)}px`;
+        solo.style.opacity = (come * (1 - go)).toFixed(3);
+        solo.style.transform = `translateY(${(12 * (1 - come)).toFixed(2)}px)`;
       }
     });
   }, []);
@@ -191,10 +201,10 @@ export default function HairStory() {
       ref={root}
       type="button"
       onClick={press}
-      aria-label={`${items.join(', ')}. ${mode === 'playing' ? dict.benefits.pause : dict.benefits.play}`}
-      className="relative mt-8 -mb-4 grid w-full grid-cols-3 items-start gap-2.5 pb-[27%] [--big:1.45] lg:mb-0 lg:gap-5 lg:pb-[17%] lg:[--big:1.28]"
+      aria-label={`${items.map((b) => `${b.label} : ${b.desc}`).join(' ')} ${mode === 'playing' ? dict.benefits.pause : dict.benefits.play}`}
+      className="relative mt-8 grid w-full grid-cols-3 items-start gap-2.5 pb-[7%] [--big:1.4] lg:gap-5 lg:[--big:1.28]"
     >
-      {items.map((label, n) => (
+      {items.map(({ label, desc }, n) => (
         <span key={label} data-card className="flex origin-top flex-col items-center">
           <span className="block w-full overflow-hidden rounded-t-[50vw] bg-white aspect-[100/146]">
             <svg viewBox="0 -34 100 146" className="block h-full w-full" aria-hidden="true">
@@ -220,7 +230,16 @@ export default function HairStory() {
               )}
             </svg>
           </span>
-          <span data-title className="mt-3 block text-center text-[1rem] lg:text-xl leading-tight font-semibold text-balance text-blue-bright">{label}</span>
+          <span data-text className="mt-3 block w-full text-center">
+            <span className="mx-auto block max-w-[6.8em] text-[1rem] lg:text-xl leading-tight font-semibold text-balance text-blue-bright">{label}</span>
+            <span className="mt-1.5 block text-[0.875rem] lg:text-base leading-snug">{desc}</span>
+          </span>
+        </span>
+      ))}
+      {items.map(({ label, desc }) => (
+        <span key={label} data-solo className="absolute inset-x-0 mx-auto block max-w-[21rem] text-center" style={{ opacity: 0 }}>
+          <span className="block text-[1.5rem] leading-tight font-semibold text-blue-bright">{label}</span>
+          <span className="mt-1.5 block text-base leading-relaxed text-balance">{desc}</span>
         </span>
       ))}
     </button>
