@@ -33,7 +33,7 @@ export const fr: Dictionary = {
       capsules: '1 flacon, 60 gélules',
       dose: '2 gélules par jour.',
       deal: '2 achetés + 1 offert',
-      reassure: 'Livraison gratuite, paiement à la réception',
+      reassure: ['Livraison gratuite en 24 à 48 h ouvrées', 'Paiement à la réception'],
       insteadOf: 'Au lieu de',
     },
     routineHeading: 'Donne-lui 3 mois.',

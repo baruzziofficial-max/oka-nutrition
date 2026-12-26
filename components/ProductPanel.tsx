@@ -85,7 +85,9 @@ export default function ProductPanel() {
             {product.order}
           </button>
 
-          <p className="mt-3 text-sm lg:text-base text-center">{product.reassure}</p>
+          <p className="mt-3 text-sm lg:text-base text-center leading-relaxed">
+            {product.reassure.map((line) => <span key={line} className="block">{line}</span>)}
+          </p>
         </div>
       </div>
     </section>
