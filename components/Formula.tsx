@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useLocale } from '@/context/LocaleContext';
 
-/** La gélule se redresse, puis les 6 actifs en sortent un par un, de chaque côté. */
+/** La gélule se forme quand on arrive : ses deux moitiés s'emboîtent, puis les 6 actifs en sortent un par un. */
 export default function Formula() {
   const { dict } = useLocale();
   const capsule = useRef<HTMLDivElement>(null);
@@ -13,18 +13,27 @@ export default function Formula() {
   useEffect(() => {
     const el = capsule.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.5) return;
     el.dataset.capsule = 'closed';
+    let timer = 0;
+    const open = () => {
+      el.dataset.capsule = 'open';
+      observer.disconnect();
+    };
+    // Elle se forme quand elle est presque entière à l'écran, sans compter l'en-tête ni la barre de commande.
+    // Sur un petit écran, ou si le client s'arrête pour lire, une partie suffit après un court instant.
+    const whole = Math.min(0.9, ((window.innerHeight - 150) / el.offsetHeight) * 0.9);
+    const half = Math.min(window.innerHeight < 700 ? 0.3 : 0.5, whole);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.dataset.capsule = 'open';
-        observer.disconnect();
+        clearTimeout(timer);
+        if (entry.intersectionRatio >= whole) open();
+        else if (entry.intersectionRatio >= half) timer = window.setTimeout(open, 1200);
       },
-      { threshold: 0.55 },
+      { threshold: [half, whole], rootMargin: '-64px 0px -84px 0px' },
     );
     observer.observe(el);
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
       delete el.dataset.capsule;
     };
@@ -40,8 +49,9 @@ export default function Formula() {
         </div>
         <div ref={capsule} className="capsule mx-auto w-full max-w-[25rem] lg:max-w-[29rem]">
           <div className="relative grid grid-cols-[1fr_min(31vw,8.4rem)_1fr]">
-            <div className="capsule-shell col-start-2 row-start-1">
-              <Image src="/images/gelule.webp" alt="" width={480} height={1392} sizes="(max-width: 1023px) 31vw, 135px" className="h-auto w-full" />
+            <div className="capsule-shell relative col-start-2 row-start-1">
+              <Image src="/images/gelule-bas.webp" alt="" width={480} height={1392} sizes="(max-width: 1023px) 31vw, 135px" className="capsule-bottom h-auto w-full" />
+              <Image src="/images/gelule-haut.webp" alt="" width={480} height={1392} sizes="(max-width: 1023px) 31vw, 135px" className="capsule-top absolute inset-0 h-auto w-full" />
             </div>
             <dl className="absolute inset-x-0 top-0 bottom-[12%] grid grid-cols-[1fr_min(31vw,8.4rem)_1fr] grid-rows-3 items-end">
               {dict.formula.composition.map((c, n) => {
