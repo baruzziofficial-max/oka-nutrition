@@ -173,23 +173,31 @@ export default function HairStory() {
       draw(clock.current, now / 1000);
       frame = visible && !paused ? requestAnimationFrame(tick) : 0;
     };
+    let timer = 0;
+    const run = () => {
+      if (!started.current) {
+        started.current = true;
+        setMode('playing');
+      }
+      last = 0;
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    // La première arche descend quand sa place est bien à l'écran, ou si le client s'arrête juste avant.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visible = entry.isIntersecting;
+        clearTimeout(timer);
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
         if (!visible || paused) return;
-        if (!started.current) {
-          started.current = true;
-          setMode('playing');
-        }
-        last = 0;
-        if (!frame) frame = requestAnimationFrame(tick);
+        if (started.current || entry.intersectionRatio >= 0.6) run();
+        else timer = window.setTimeout(run, 800);
       },
-      { threshold: 0.6, rootMargin: '-64px 0px -40px 0px' },
+      { threshold: [0.25, 0.6], rootMargin: '-64px 0px -40px 0px' },
     );
     observer.observe(el);
     const resize = () => draw(clock.current, 0);
     window.addEventListener('resize', resize);
     return () => {
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener('resize', resize);
