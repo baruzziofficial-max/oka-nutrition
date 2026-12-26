@@ -4,14 +4,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/context/LocaleContext';
 
 /*
- * Trois arches sur la même ligne, qui s'animent l'une après l'autre :
+ * Chaque action apparaît seule, en grand, joue sa scène, puis les trois restent côte à côte :
  * 1. des cheveux tombent, puis deux qui allaient partir se remettent en place ;
  * 2. de nouveaux cheveux poussent entre les autres ;
  * 3. tous s'épaississent et brillent.
  */
-const SCENES = [4.6, 3.2, 4.4];
-const STARTS = [0, 4.6, 7.8];
-const TOTAL = 12.2;
+const SCENES = [5, 3.8, 3.4];
+const STARTS = [0, 5, 8.8];
+const GATHER = 12.2;
+const END = 14;
 
 const COUNT = 11;
 const XS = Array.from({ length: COUNT }, (_, i) => 10 + i * 7 + ((i * 29) % 3) * 0.5);
@@ -73,11 +74,10 @@ function hairState(i: number, t: number) {
 export default function HairStory() {
   const { dict } = useLocale();
   const items = dict.benefits.items;
-  const root = useRef<HTMLDivElement>(null);
-  const clock = useRef(TOTAL - 0.6);
-  const [scene, setScene] = useState(2);
-  const [paused, setPaused] = useState(false);
-  const wake = useRef<() => void>(() => {});
+  const root = useRef<HTMLButtonElement>(null);
+  const clock = useRef(END);
+  const [mode, setMode] = useState<'playing' | 'paused' | 'done'>('done');
+  const paused = mode === 'paused';
 
   const draw = useCallback((t: number, time: number) => {
     const el = root.current;
@@ -104,93 +104,106 @@ export default function HairStory() {
     }
     const shine = clamp((t - STARTS[2] - 1.7) / 1.3);
     el.querySelector('[data-shine]')?.setAttribute('transform', `translate(${(-60 + 190 * smooth(shine)).toFixed(2)} 0) skewX(-18)`);
-    // Fondu entre la fin et le recommencement.
-    const fade = String(Math.min(smooth(t / 0.35), smooth((TOTAL - t) / 0.35)));
-    el.querySelectorAll<SVGGElement>('[data-stage]').forEach((stage) => {
-      stage.style.opacity = fade;
-    });
-    el.querySelectorAll<HTMLElement>('[data-bar]').forEach((bar, n) => {
-      bar.style.transform = `scaleX(${clamp((t - STARTS[n]) / SCENES[n]).toFixed(4)})`;
+    // Seule et en grand au centre, puis à sa place sur la ligne.
+    const big = parseFloat(getComputedStyle(el).getPropertyValue('--big')) || 1;
+    el.querySelectorAll<HTMLElement>('[data-card]').forEach((card, n) => {
+      const enter = ease((t - STARTS[n]) / 0.5);
+      const leave = smooth((t - STARTS[n] - SCENES[n] + 0.45) / 0.45);
+      const back = ease((t - GATHER - 0.35 - n * 0.27) / 0.7);
+      const last = n === 2;
+      const place = last ? smooth((t - GATHER) / 0.85) : t >= GATHER ? 1 : 0;
+      const alpha = last ? smooth(enter) : t >= GATHER ? back : smooth(enter) * (1 - leave);
+      const dx = (el.clientWidth / 2 - card.offsetLeft - card.offsetWidth / 2) * (1 - place);
+      const dy = t >= GATHER && !last ? 18 * (1 - back) : 22 * (1 - enter) - (last ? 0 : 10 * leave);
+      card.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(1 + (big - 1) * (1 - place)).toFixed(4)})`;
+      card.style.opacity = alpha.toFixed(3);
+      // Le titre arrive juste après son dessin.
+      const title = card.querySelector<HTMLElement>('[data-title]');
+      const words = t >= GATHER && !last ? ease((t - GATHER - 0.55 - n * 0.27) / 0.6) : ease((t - STARTS[n] - 0.35) / 0.55);
+      if (title) {
+        title.style.opacity = words.toFixed(3);
+        title.style.transform = `translateY(${(12 * (1 - words)).toFixed(2)}px)`;
+      }
     });
   }, []);
 
+  const started = useRef(false);
+
+  // Avant l'arrivée à l'écran, la scène est vide et prête ; sans animation, les trois arches sont déjà en place.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      draw(clock.current, 0);
-      wake.current = () => draw(clock.current, 0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      draw(END, 0);
       return;
     }
     let frame = 0;
     let last = 0;
-    let seen = false;
     let visible = false;
+    if (!started.current) clock.current = 0;
+    draw(clock.current, 0);
 
     const tick = (now: number) => {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      if (!paused) clock.current = (clock.current + dt) % TOTAL;
-      const t = clock.current;
-      setScene(t >= STARTS[2] ? 2 : t >= STARTS[1] ? 1 : 0);
-      draw(t, paused ? 0 : now / 1000);
+      if (clock.current < END) {
+        clock.current = Math.min(END, clock.current + dt);
+        if (clock.current === END) setMode('done');
+      }
+      draw(clock.current, now / 1000);
       frame = visible && !paused ? requestAnimationFrame(tick) : 0;
-    };
-    wake.current = () => {
-      last = 0;
-      if (!frame) frame = requestAnimationFrame(tick);
     };
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        // La première fois, l'histoire commence quand l'arche est vraiment à l'écran.
-        if (visible && !seen && !paused) clock.current = 0;
-        if (visible) {
-          seen = true;
-          wake.current();
+        if (!visible || paused) return;
+        if (!started.current) {
+          started.current = true;
+          setMode('playing');
         }
+        last = 0;
+        if (!frame) frame = requestAnimationFrame(tick);
       },
-      { threshold: 0.6 },
+      { threshold: 0.35 },
     );
     observer.observe(el);
+    const resize = () => draw(clock.current, 0);
+    window.addEventListener('resize', resize);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.removeEventListener('resize', resize);
     };
   }, [draw, paused]);
 
-  const press = (n: number) => {
-    // Toucher l'arche en cours la met en pause ; toucher une autre lance son action.
-    if (n === scene && !paused) return setPaused(true);
-    if (n !== scene) clock.current = STARTS[n] + (n ? 0.01 : 0);
-    setScene(n);
-    setPaused(false);
-    wake.current();
+  // Toucher : pause pendant l'histoire, relance une fois finie.
+  const press = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (mode === 'done') clock.current = 0;
+    setMode(mode === 'playing' ? 'paused' : 'playing');
   };
 
   const hairs = (arch: number, fill: string) =>
     XS.map((_, i) => <path key={i} data-hair={i} data-arch={arch} fill={fill} d={hairPath(i, 1, arch === 2 ? THICK : THIN, 0)} />);
 
   return (
-    <div ref={root} className="mt-9 grid grid-cols-3 gap-2.5 lg:gap-5">
+    <button
+      ref={root}
+      type="button"
+      onClick={press}
+      aria-label={`${items.join(', ')}. ${mode === 'playing' ? dict.benefits.pause : dict.benefits.play}`}
+      className="relative mt-8 -mb-4 grid w-full grid-cols-3 items-start gap-2.5 pb-[27%] [--big:1.45] lg:mb-0 lg:gap-5 lg:pb-[17%] lg:[--big:1.28]"
+    >
       {items.map((label, n) => (
-        <button
-          key={label}
-          type="button"
-          onClick={() => press(n)}
-          aria-label={`${label}. ${n === scene && !paused ? dict.benefits.pause : dict.benefits.play}`}
-          className="hair-arch flex flex-col items-center"
-          data-active={n === scene}
-        >
-          <span className="hair-frame block w-full overflow-hidden rounded-t-[50vw] bg-white aspect-[100/146]">
+        <span key={label} data-card className="flex origin-top flex-col items-center">
+          <span className="block w-full overflow-hidden rounded-t-[50vw] bg-white aspect-[100/146]">
             <svg viewBox="0 -34 100 146" className="block h-full w-full" aria-hidden="true">
               {n === 2 && (
                 <defs>
                   <mask id="hair-shine" maskUnits="userSpaceOnUse" x="0" y="-34" width="100" height="146">{hairs(n, '#fff')}</mask>
                 </defs>
               )}
-              <g data-stage>
+              <g>
                 {hairs(n, '#2e4db5')}
                 {n === 2 && (
                   <g mask="url(#hair-shine)">
@@ -207,12 +220,9 @@ export default function HairStory() {
               )}
             </svg>
           </span>
-          <span className="mt-3 block h-1.5 w-full overflow-hidden rounded-full bg-[#d9ccb6]">
-            <span data-bar className="block h-full w-full origin-left rtl:origin-right rounded-full bg-blue-bright" />
-          </span>
-          <span className="mt-2.5 block text-center text-[1rem] lg:text-xl leading-tight font-semibold text-balance text-blue-bright">{label}</span>
-        </button>
+          <span data-title className="mt-3 block text-center text-[1rem] lg:text-xl leading-tight font-semibold text-balance text-blue-bright">{label}</span>
+        </span>
       ))}
-    </div>
+    </button>
   );
 }
