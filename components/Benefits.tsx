@@ -1,6 +1,7 @@
 'use client';
 
 import BrandVideo from '@/components/BrandVideo';
+import HairArches from '@/components/HairArches';
 import { useLocale } from '@/context/LocaleContext';
 
 export default function Benefits() {
@@ -16,14 +17,7 @@ export default function Benefits() {
         </div>
         <div>
           <h2 className="text-[2.6rem] lg:text-6xl"><span className="font-display block">{dict.benefits.heading}</span></h2>
-          <div className="mt-7 grid gap-3">
-            {dict.benefits.items.map((b) => (
-              <div key={b.label} className="rounded-[1.25rem] bg-white p-5">
-                <h3 className="text-lg font-semibold text-blue-bright">{b.label}</h3>
-                <p className="mt-1 text-base leading-relaxed">{b.desc}</p>
-              </div>
-            ))}
-          </div>
+          <HairArches />
         </div>
       </div>
     </section>
