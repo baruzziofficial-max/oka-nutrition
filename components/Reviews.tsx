@@ -11,7 +11,9 @@ export default function Reviews() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState(false);
-  const items = dict.reviews.items;
+  // Les avis dans la langue de la page d'abord, les autres ensuite.
+  const own = (text: string) => Number(isArabic(text) === (locale === 'ar'));
+  const items = [...dict.reviews.items].sort((a, b) => own(b.text) - own(a.text));
 
   useEffect(() => {
     const el = track.current;
