@@ -50,7 +50,7 @@ export default function ProductPanel() {
           </div>
 
           {/* L'offre, juste sous les flacons. Elle suit la cure choisie. */}
-          <div className="relative z-10 px-5 lg:px-0 -mt-[17%] lg:mt-5 text-center" aria-live="polite">
+          <div className="relative z-10 px-5 lg:px-0 -mt-[4%] lg:mt-5 text-center" aria-live="polite">
             <div className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-3.5 lg:py-5 flex items-center justify-center gap-3 min-[380px]:gap-4 lg:gap-6">
               <strong dir="ltr" className="text-[clamp(2rem,10.4vw,2.6rem)] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
               <span className="text-start whitespace-nowrap text-[clamp(0.78rem,3.7vw,0.9rem)] lg:text-base font-semibold leading-snug">
@@ -62,7 +62,7 @@ export default function ProductPanel() {
           </div>
         </div>
 
-        <div className="px-5 pt-5 pb-8 lg:p-0">
+        <div className="px-5 pt-4 pb-8 lg:p-0">
           <h2 id="cure" className="text-[1.75rem] lg:text-6xl"><span className="font-display block">{dict.hero.chooseCure}</span></h2>
 
           <div role="radiogroup" aria-labelledby="cure" className="mt-3 lg:mt-7 grid grid-cols-2 gap-3">
