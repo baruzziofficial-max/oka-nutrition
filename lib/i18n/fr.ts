@@ -37,6 +37,8 @@ export const fr: Dictionary = {
       insteadOf: 'Au lieu de',
     },
     routineHeading: 'Donne-lui 3 mois.',
+    routineText: 'Le cycle du cheveu demande du temps. Une cure de 3 mois permet d’évaluer pleinement la routine. Les résultats varient d’une personne à l’autre.',
+    month: 'Mois',
     heroOffer: 'Cure 3 mois : 2 achetés + 1 offert',
     problem: 'Chute de cheveux ?',
     delay: 'Livré en 24 à 48 h ouvrées, selon la ville',
