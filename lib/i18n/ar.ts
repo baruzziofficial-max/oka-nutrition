@@ -62,7 +62,8 @@ export const ar: Dictionary = {
     pause: 'إيقاف الحركة مؤقتًا',
     play: 'تشغيل الحركة',
     watch: 'شاهد الفيديو',
-    videoLabel: 'فيديو: DHT Control في 35 ثانية',
+    videos: ['DHT Control في 35 ثانية', 'عرض 3 أشهر', 'Öka ضد DHT'],
+    close: 'إغلاق الفيديو',
     heading: 'تركيبة واحدة، ثلاث فوائد',
     items: [
       { label: 'يوقف التساقط', desc: 'يعمل على المستقبلات المسؤولة عن تساقط الشعر.' },

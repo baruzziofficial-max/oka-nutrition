@@ -43,7 +43,8 @@ export type Dictionary = {
     pause: string;
     play: string;
     watch: string;
-    videoLabel: string;
+    videos: string[];
+    close: string;
     heading: string;
     items: { label: string; desc: string }[];
   };

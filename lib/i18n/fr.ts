@@ -62,7 +62,8 @@ export const fr: Dictionary = {
     pause: 'Mettre l’animation en pause',
     play: 'Relancer l’animation',
     watch: 'Voir la vidéo',
-    videoLabel: 'Vidéo : DHT Control expliqué en 35 secondes',
+    videos: ['DHT Control en 35 secondes', 'L’offre 3 mois', 'Öka contre la DHT'],
+    close: 'Fermer la vidéo',
     heading: 'Une formule, trois actions',
     items: [
       { label: 'Freine la chute', desc: 'Agit sur les récepteurs responsables de la chute de cheveux.' },
