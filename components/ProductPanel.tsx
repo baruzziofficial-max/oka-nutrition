@@ -49,23 +49,22 @@ export default function ProductPanel() {
             </span>
           </div>
 
-          {/* L'offre, juste sous les flacons. Elle suit la cure choisie. */}
-          <div className="relative z-10 px-5 lg:px-0 -mt-[4%] lg:mt-5 text-center" aria-live="polite">
-            <div className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-3.5 lg:py-5 flex items-center justify-center gap-3 min-[380px]:gap-4 lg:gap-6">
-              <strong dir="ltr" className="text-[clamp(2rem,10.4vw,2.6rem)] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
-              <span className="text-start whitespace-nowrap text-[clamp(0.78rem,3.7vw,0.9rem)] lg:text-base font-semibold leading-snug">
-                <span className="block">{product.insteadOf} <s dir="ltr" className="inline-block font-medium text-white/80">{OLD_PRICES[selected.id]} DH</s></span>
-                <span className="block">{selectedId === 'offre-2' ? product.deal : product.capsules}</span>
+          {/* Le prix, juste sous les flacons. Il suit la cure choisie. */}
+          <div className="relative z-10 px-5 lg:px-0 -mt-[2%] lg:mt-5" aria-live="polite">
+            <p className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-3.5 lg:py-5 flex items-baseline justify-center gap-4">
+              <strong dir="ltr" className="text-[2.6rem] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
+              <span className="text-xl lg:text-2xl font-medium text-white/80 whitespace-nowrap">
+                <span className="sr-only">{product.insteadOf} </span>
+                <s dir="ltr">{OLD_PRICES[selected.id]} DH</s>
               </span>
-            </div>
-            <p className="mt-2 text-sm lg:text-base font-medium text-blue-bright">{product.reassure}</p>
+            </p>
           </div>
         </div>
 
         <div className="px-5 pt-4 pb-8 lg:p-0">
-          <h2 id="cure" className="text-[1.75rem] lg:text-6xl"><span className="font-display block">{dict.hero.chooseCure}</span></h2>
+          <h2 id="cure" className="sr-only lg:not-sr-only lg:text-6xl"><span className="font-display block">{dict.hero.chooseCure}</span></h2>
 
-          <div role="radiogroup" aria-labelledby="cure" className="mt-3 lg:mt-7 grid grid-cols-2 gap-3">
+          <div role="radiogroup" aria-labelledby="cure" className="lg:mt-7 grid grid-cols-2 gap-3">
             {options.map((o) => (
               <label
                 key={o.id}
@@ -86,11 +85,7 @@ export default function ProductPanel() {
             {product.order}
           </button>
 
-          <p className="mt-4 text-sm leading-relaxed text-center lg:text-start">
-            {dict.hero.delay}.<br />
-            {product.dose}{' '}
-            <a href="#formule" className="underline underline-offset-4 hover:text-blue-bright">{dict.hero.formulaLink}</a>
-          </p>
+          <p className="mt-3 text-sm lg:text-base text-center">{product.reassure}</p>
         </div>
       </div>
     </section>
