@@ -38,7 +38,7 @@ export default function Routine() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 lg:px-4 py-12 lg:py-20 text-blue-dark grid lg:grid-cols-2 lg:gap-x-16 lg:grid-rows-[auto_1fr]">
+    <section className="[overflow-x:clip] mx-auto max-w-6xl px-5 lg:px-4 py-12 lg:py-20 text-blue-dark grid lg:grid-cols-2 lg:gap-x-16 lg:grid-rows-[auto_1fr]">
       <h2 className="lg:row-start-1 lg:pt-6 text-[2.6rem] lg:text-7xl">
         <span className="sr-only">{dict.hero.routineHeading}</span>
         <span className="font-display block" aria-hidden="true">{dict.hero.routineStart.replace(/-/g, '\u2011')}</span>

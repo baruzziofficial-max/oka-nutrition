@@ -9,10 +9,12 @@ import { useLocale } from '@/context/LocaleContext';
  * 2. de nouveaux cheveux poussent entre les autres ;
  * 3. tous s'épaississent et brillent.
  */
-const SCENES = [5, 3.8, 3.4];
-const STARTS = [0, 5, 8.8];
-const GATHER = 12.2;
-const END = 14;
+const SCENES = [5.4, 4.2, 3.9];
+const STARTS = [0, 5.4, 9.6];
+const GATHER = 13.5;
+const END = 15.4;
+/** Le temps que met une arche à descendre avant que sa scène commence. */
+const FALL = 0.45;
 
 const COUNT = 11;
 const XS = Array.from({ length: COUNT }, (_, i) => 10 + i * 7 + ((i * 29) % 3) * 0.5);
@@ -26,6 +28,9 @@ const ease = (v: number) => 1 - (1 - clamp(v)) ** 3;
 const smooth = (v: number) => clamp(v) ** 2 * (3 - 2 * clamp(v));
 /** Dépasse un peu avant de se poser : le cheveu se remet en place avec un petit rebond. */
 const settle = (v: number) => (v >= 1 ? 1 : 1 - Math.exp(-6 * clamp(v)) * Math.cos(6 * clamp(v)));
+
+/** Une chute qui ralentit, touche sa place et rebondit à peine. */
+const land = (v: number) => (v >= 1 ? 1 : v < 0.72 ? 1 - (1 - clamp(v) / 0.72) ** 2.4 : 1 - Math.sin(((v - 0.72) / 0.28) * Math.PI) * 0.025);
 
 const skin = (x: number) => 95 + ((x - 50) / 50) ** 2 * 7;
 
@@ -83,7 +88,7 @@ export default function HairStory() {
     const el = root.current;
     if (!el) return;
     // Chaque arche vit sa scène, attend avant et garde son résultat après.
-    const local = STARTS.map((start, n) => Math.min(Math.max(t, start), start + SCENES[n] - 0.01));
+    const local = STARTS.map((start, n) => Math.min(Math.max(t - FALL, start), start + SCENES[n] - 0.01));
     el.querySelectorAll<SVGPathElement>('[data-hair]').forEach((path) => {
       const i = Number(path.dataset.hair);
       const inFront = 'front' in path.dataset;
@@ -95,27 +100,32 @@ export default function HairStory() {
       path.style.opacity = inFront === s.front ? s.alpha.toFixed(3) : '0';
     });
     // L'onde part du milieu du cuir chevelu au moment où la chute s'arrête.
-    const wave = clamp((t - 2.5) / 1);
+    const wave = clamp((t - FALL - 2.5) / 1);
     const waveEl = el.querySelector<SVGPathElement>('[data-wave]');
     if (waveEl) {
       waveEl.style.strokeDasharray = `${wave} 1`;
       waveEl.style.strokeDashoffset = String(-(0.5 - wave / 2));
-      waveEl.style.opacity = String(wave > 0 && t < STARTS[1] ? 1 - smooth((t - 3.4) / 0.9) : 0);
+      waveEl.style.opacity = String(wave > 0 && t < STARTS[1] ? 1 - smooth((t - FALL - 3.4) / 0.9) : 0);
     }
-    const shine = clamp((t - STARTS[2] - 1.7) / 1.3);
+    const shine = clamp((t - FALL - STARTS[2] - 1.7) / 1.3);
     el.querySelector('[data-shine]')?.setAttribute('transform', `translate(${(-60 + 190 * smooth(shine)).toFixed(2)} 0) skewX(-18)`);
     // Seule et en grand au centre, puis à sa place sur la ligne.
     const big = parseFloat(getComputedStyle(el).getPropertyValue('--big')) || 1;
     el.querySelectorAll<HTMLElement>('[data-card]').forEach((card, n) => {
-      const enter = ease((t - STARTS[n]) / 0.5);
+      const fall = land((t - STARTS[n]) / 0.85);
+      const enter = smooth((t - STARTS[n]) / 0.22);
       const leave = smooth((t - STARTS[n] - SCENES[n] + 0.45) / 0.45);
-      const back = ease((t - GATHER - 0.35 - n * 0.27) / 0.7);
+      const back = land((t - GATHER - 0.35 - n * 0.27) / 0.8);
+      const shown = smooth((t - GATHER - 0.35 - n * 0.27) / 0.22);
       const last = n === 2;
       const place = last ? smooth((t - GATHER) / 0.85) : t >= GATHER ? 1 : 0;
-      const alpha = last ? smooth(enter) : t >= GATHER ? back : smooth(enter) * (1 - leave);
+      const alpha = last ? enter : t >= GATHER ? shown : enter * (1 - leave);
       const dx = (el.clientWidth / 2 - card.offsetLeft - card.offsetWidth / 2) * (1 - place);
-      const dy = t >= GATHER && !last ? 18 * (1 - back) : 22 * (1 - enter) - (last ? 0 : 10 * leave);
-      card.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(1 + (big - 1) * (1 - place)).toFixed(4)})`;
+      // Comme le flacon : d'en haut et penchée, puis droite.
+      const up = t >= GATHER && !last ? 1 - back : 1 - fall;
+      const dy = -(t >= GATHER && !last ? 150 : 300) * up + (last || t >= GATHER ? 0 : 14 * leave);
+      const side = document.documentElement.dir === 'rtl' ? 1 : -1;
+      card.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) rotate(${(side * 24 * up).toFixed(2)}deg) scale(${(1 + (big - 1) * (1 - place)).toFixed(4)})`;
       card.style.opacity = alpha.toFixed(3);
       // Sur la ligne, le texte de chaque arche arrive juste après son dessin.
       const words = ease((t - GATHER - 0.55 - n * 0.27) / 0.6);
@@ -128,7 +138,7 @@ export default function HairStory() {
       const solo = el.querySelectorAll<HTMLElement>('[data-solo]')[n];
       const arch = card.firstElementChild as HTMLElement | null;
       if (solo && arch) {
-        const come = ease((t - STARTS[n] - 0.35) / 0.55);
+        const come = ease((t - STARTS[n] - 0.6) / 0.55);
         const go = last ? smooth((t - GATHER) / 0.3) : leave;
         solo.style.top = `${(card.offsetTop + arch.offsetHeight * big + 16).toFixed(1)}px`;
         solo.style.opacity = (come * (1 - go)).toFixed(3);
@@ -174,7 +184,7 @@ export default function HairStory() {
         last = 0;
         if (!frame) frame = requestAnimationFrame(tick);
       },
-      { threshold: 0.35 },
+      { threshold: 0.6, rootMargin: '-64px 0px -40px 0px' },
     );
     observer.observe(el);
     const resize = () => draw(clock.current, 0);
