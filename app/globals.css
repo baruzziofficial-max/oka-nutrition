@@ -194,3 +194,14 @@ section[id] {
 .video-title { animation: video-title 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
 @keyframes video-title { from { opacity: 0; transform: translateY(0.5rem); } }
 @media (prefers-reduced-motion: reduce) { .video-card, .video-arch, .video-sound { transition: none; } .video-title { animation: none; } }
+
+/* La bande du haut défile, dans le sens de lecture de la langue. */
+.promo-track { animation: promo-slide 48s linear infinite; }
+@media (hover: hover) { .promo-bar:hover .promo-track { animation-play-state: paused; } }
+[dir='rtl'] .promo-track { animation-name: promo-slide-rtl; }
+@keyframes promo-slide { to { transform: translateX(-50%); } }
+@keyframes promo-slide-rtl { to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .promo-track { width: auto; justify-content: center; animation: none; }
+  .promo-copy:not(:first-child), .promo-dot { display: none; }
+}
