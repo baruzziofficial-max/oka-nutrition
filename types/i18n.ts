@@ -37,6 +37,8 @@ export type Dictionary = {
     };
   };
   benefits: {
+    pause: string;
+    play: string;
     watch: string;
     videoLabel: string;
     heading: string;

@@ -56,6 +56,8 @@ export const ar: Dictionary = {
     },
   },
   benefits: {
+    pause: 'إيقاف الحركة مؤقتًا',
+    play: 'تشغيل الحركة',
     watch: 'شاهد الفيديو',
     videoLabel: 'فيديو: DHT Control في 35 ثانية',
     heading: 'تركيبة واحدة، ثلاث فوائد',

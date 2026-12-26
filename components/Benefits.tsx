@@ -1,7 +1,7 @@
 'use client';
 
 import BrandVideo from '@/components/BrandVideo';
-import HairArches from '@/components/HairArches';
+import HairStory from '@/components/HairStory';
 import { useLocale } from '@/context/LocaleContext';
 
 export default function Benefits() {
@@ -17,7 +17,7 @@ export default function Benefits() {
         </div>
         <div>
           <h2 className="text-[2.6rem] lg:text-6xl"><span className="font-display block">{dict.benefits.heading}</span></h2>
-          <HairArches />
+          <HairStory />
         </div>
       </div>
     </section>

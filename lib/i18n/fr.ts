@@ -56,6 +56,8 @@ export const fr: Dictionary = {
     },
   },
   benefits: {
+    pause: 'Mettre l’animation en pause',
+    play: 'Relancer l’animation',
     watch: 'Voir la vidéo',
     videoLabel: 'Vidéo : DHT Control expliqué en 35 secondes',
     heading: 'Une formule, trois actions',

@@ -136,6 +136,7 @@ section[id] {
   .gift-shadow, .gift-badge { transition: none; }
 }
 
-/* Les cheveux poussent quand la partie arrive à l'écran. Sans JavaScript, ils sont déjà là. */
-.hair-arches .hair { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.hair-arches[data-grow='wait'] .hair { transform: scaleY(0); transition: none; }
+/* Le titre de chaque action arrive avec sa scène. */
+.hair-title { animation: hair-title 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes hair-title { from { opacity: 0; transform: translateY(0.5rem); } }
+@media (prefers-reduced-motion: reduce) { .hair-title { animation: none; } }
