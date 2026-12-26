@@ -38,15 +38,15 @@ export default function Formula() {
           <p className="mt-4 text-base lg:text-lg leading-relaxed max-w-md">{dict.formula.posology}</p>
         </div>
         <div ref={capsule} className="capsule relative mx-auto h-[33rem] w-full max-w-[20rem]">
-          {/* Dessinée d'après la vraie gélule : crème, coiffe un peu plus large que le corps. */}
+          {/* Dessinée d'après la vraie gélule : crème, deux moitiés de même taille. */}
           <div className="capsule-shell absolute inset-0 m-auto" aria-hidden="true">
-            <div className="capsule-body absolute inset-x-[1.6%] top-[9.4rem] bottom-0" />
+            <div className="capsule-body absolute inset-x-[0.5%] top-[45%] bottom-0" />
             <div className="capsule-cap absolute inset-x-0 top-0" />
           </div>
-          <p className="capsule-item absolute inset-x-0 top-[4.6rem] text-center text-xl font-semibold text-blue-bright" style={{ '--n': 0 } as React.CSSProperties}>{dict.formula.perServing}</p>
-          <dl className="absolute inset-x-3 top-[11.8rem] grid grid-cols-2 gap-y-8 text-center">
+          <p className="capsule-item absolute inset-x-0 top-[5.1rem] text-center text-xl font-semibold text-blue-bright" style={{ '--n': 0 } as React.CSSProperties}>{dict.formula.perServing}</p>
+          <dl className="absolute inset-x-3 top-[9.9rem] grid grid-cols-2 gap-y-[1.85rem] text-center">
             {dict.formula.composition.map((c, n) => (
-              <div key={c.name} className="capsule-item flex flex-col-reverse" style={{ '--n': n + 1 } as React.CSSProperties}>
+              <div key={c.name} className={`capsule-item flex flex-col-reverse ${n < 2 ? 'mb-[3.4rem]' : ''}`} style={{ '--n': n + 1 } as React.CSSProperties}>
                 <dt className="mt-1 text-base leading-tight">{c.name}</dt>
                 <dd className="text-[2.05rem] leading-none font-bold tracking-tight tabular-nums text-blue-bright" dir="ltr">{c.amount}</dd>
               </div>
