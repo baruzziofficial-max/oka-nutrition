@@ -62,7 +62,7 @@ export const fr: Dictionary = {
     pause: 'Mettre l’animation en pause',
     play: 'Relancer l’animation',
     watch: 'Voir la vidéo',
-    videos: ['DHT Control en 35 secondes', 'L’offre 3 mois', 'Öka contre la DHT'],
+    videos: ['DHT Control en 35 secondes', 'L’offre 3 mois', 'Öka contre la DHT', 'Dans ta routine', 'Les actifs'],
     close: 'Fermer la vidéo',
     heading: 'Une formule, trois actions',
     items: [

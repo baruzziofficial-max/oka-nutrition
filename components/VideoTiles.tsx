@@ -9,6 +9,8 @@ const VIDEOS = [
   { clip: 1, full: 'oka-dht-control' },
   { clip: 3, full: 'complete-3' },
   { clip: 2, full: 'complete-2' },
+  { clip: 4, full: 'complete-4' },
+  { clip: 5, full: 'complete-5' },
 ];
 const COUNT = VIDEOS.length;
 const TURN = 5000;
