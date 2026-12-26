@@ -110,6 +110,8 @@ export const fr: Dictionary = {
     note: 'Les résultats peuvent varier d’une personne à l’autre.',
   },
   reviews: {
+    previous: 'Avis précédent',
+    next: 'Avis suivant',
     heading: 'Ils ont retrouvé confiance',
     ratingBadge: '+276 hommes satisfaits',
     items: [

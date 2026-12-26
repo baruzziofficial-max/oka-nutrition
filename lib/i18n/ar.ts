@@ -110,6 +110,8 @@ export const ar: Dictionary = {
     note: 'قد تختلف النتائج من شخص لآخر.',
   },
   reviews: {
+    previous: 'الرأي السابق',
+    next: 'الرأي التالي',
     heading: 'استعادوا ثقتهم بأنفسهم',
     ratingBadge: '+276 رجل راضٍ',
     items: [

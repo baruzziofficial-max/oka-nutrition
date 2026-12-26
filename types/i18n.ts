@@ -80,6 +80,8 @@ export type Dictionary = {
     note: string;
   };
   reviews: {
+    previous: string;
+    next: string;
     heading: string;
     ratingBadge: string;
     items: { name: string; text: string }[];

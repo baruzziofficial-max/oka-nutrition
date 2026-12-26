@@ -1,25 +1,53 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useLocale } from '@/context/LocaleContext';
 
+/** La formule est dans la gélule : elle se redresse, s'ouvre, et les 6 actifs apparaissent un par un. */
 export default function Formula() {
   const { dict } = useLocale();
+  const capsule = useRef<HTMLDivElement>(null);
+
+  // Sans animation ni JavaScript, la gélule est déjà ouverte.
+  useEffect(() => {
+    const el = capsule.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+    el.dataset.capsule = 'closed';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.capsule = 'open';
+        observer.disconnect();
+      },
+      { threshold: 0.55 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      delete el.dataset.capsule;
+    };
+  }, []);
 
   return (
     <section id="formule" className="text-blue-dark scroll-mt-16">
-      <div className="mx-auto max-w-6xl px-5 lg:px-4 py-10 lg:py-24 grid lg:grid-cols-2 gap-8 lg:gap-16">
+      <div className="mx-auto max-w-6xl px-5 lg:px-4 py-10 lg:py-24 grid lg:grid-cols-2 gap-8 lg:gap-16 lg:items-center">
         <div>
           <h2 className="text-[2.6rem] lg:text-6xl"><span className="font-display block">{dict.formula.heading}</span></h2>
           <p className="mt-4 text-base lg:text-lg leading-relaxed max-w-md">{dict.formula.mobileSubtitle}</p>
           <p className="mt-4 text-base lg:text-lg leading-relaxed max-w-md">{dict.formula.posology}</p>
         </div>
-        <div className="rounded-[1.5rem] bg-white px-5 pt-6 pb-3 lg:px-8 lg:pt-8 lg:pb-5">
-          <p className="text-sm font-medium">{dict.formula.perServing}</p>
-          <dl className="mt-3">
-            {dict.formula.composition.map((c) => (
-              <div key={c.name} className="flex justify-between items-baseline py-3.5 border-t border-[#1c1b19]/10">
-                <dt className="text-base lg:text-lg">{c.name}</dt>
-                <dd className="text-base lg:text-lg font-semibold tabular-nums text-blue-bright" dir="ltr">{c.amount}</dd>
+        <div ref={capsule} className="capsule relative mx-auto h-[33rem] w-full max-w-[20rem]">
+          <div className="capsule-shell absolute inset-0 m-auto overflow-hidden rounded-[10rem] bg-white">
+            <div className="capsule-cap absolute inset-x-0 top-0 bg-blue-bright" />
+            <div className="capsule-shine absolute inset-0" aria-hidden="true" />
+          </div>
+          <p className="capsule-item absolute inset-x-0 top-[4.6rem] text-center text-xl font-semibold text-white" style={{ '--n': 0 } as React.CSSProperties}>{dict.formula.perServing}</p>
+          <dl className="absolute inset-x-3 top-[11.8rem] grid grid-cols-2 gap-y-8 text-center">
+            {dict.formula.composition.map((c, n) => (
+              <div key={c.name} className="capsule-item flex flex-col-reverse" style={{ '--n': n + 1 } as React.CSSProperties}>
+                <dt className="mt-1 text-base leading-tight">{c.name}</dt>
+                <dd className="text-[2.05rem] leading-none font-bold tracking-tight tabular-nums text-blue-bright" dir="ltr">{c.amount}</dd>
               </div>
             ))}
           </dl>

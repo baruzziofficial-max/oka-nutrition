@@ -156,3 +156,21 @@ section[id] {
 .count[data-step='2'] .count-bottle[data-n='1'] { --x: -46%; }
 .count[data-step='3'] .count-bottle[data-n='1'] { --x: -78%; --y: -7%; }
 .count[data-step='3'] .count-bottle[data-n='2'] { --x: 78%; --y: -7%; }
+
+/* La gélule de la formule : fermée et penchée, puis droite et ouverte sur les 6 actifs. */
+.capsule-shell { width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) 0.35s, width 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s, height 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s; }
+.capsule-cap { height: 9.8rem; transition: height 0.75s cubic-bezier(0.3, 1.15, 0.5, 1) 0.95s; }
+.capsule-shine { background: linear-gradient(90deg, rgb(28 27 25 / 0.1), transparent 16%, rgb(255 255 255 / 0.28) 24%, transparent 36%, transparent 80%, rgb(28 27 25 / 0.1)); }
+.capsule-item { transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(1.45s + var(--n) * 0.32s), opacity 0.25s ease calc(1.45s + var(--n) * 0.32s); }
+.capsule[data-capsule='closed'] .capsule-shell { width: 8.6rem; height: 20rem; transform: rotate(28deg); transition: none; }
+.capsule[data-capsule='closed'] .capsule-cap { height: 10rem; transition: none; }
+.capsule[data-capsule='closed'] .capsule-item { opacity: 0; transform: scale(0.5); transition: none; }
+
+/* Les avis : celui du centre est mis en avant. */
+.review { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease; }
+.review[data-active='false'] { transform: scale(0.9); opacity: 0.5; }
+.review-star { transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) calc(0.15s + var(--s) * 0.11s), opacity 0.2s ease calc(0.15s + var(--s) * 0.11s); }
+@media (prefers-reduced-motion: no-preference) {
+  .review[data-active='false'] .review-star, .reviews[data-seen='false'] .review-star { opacity: 0.15; transform: scale(0.6); transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .review, .review-star { transition: none; } }
