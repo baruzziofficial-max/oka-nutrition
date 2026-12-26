@@ -51,13 +51,13 @@ export default function ProductPanel() {
 
           {/* Le prix, juste sous les flacons. Il suit la cure choisie. */}
           <div className="relative z-10 px-5 lg:px-0 -mt-[2%] lg:mt-5" aria-live="polite">
-            <p className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-3.5 lg:py-5 flex items-baseline justify-center gap-4">
-              <strong dir="ltr" className="text-[2.6rem] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
-              <span className="text-xl lg:text-2xl font-medium text-white/80 whitespace-nowrap">
-                <span className="sr-only">{product.insteadOf} </span>
-                <s dir="ltr">{OLD_PRICES[selected.id]} DH</s>
+            <div className="mx-auto w-full max-w-[27rem] lg:max-w-none rounded-[1.25rem] bg-blue-bright text-white px-4 py-3.5 lg:py-5 flex items-center justify-center gap-3 min-[380px]:gap-4 lg:gap-6">
+              <strong dir="ltr" className="text-[clamp(2rem,10.4vw,2.6rem)] lg:text-[3rem] leading-none font-bold tracking-tight whitespace-nowrap">{selected.price} DH</strong>
+              <span className="text-start whitespace-nowrap text-[clamp(0.78rem,3.7vw,0.9rem)] lg:text-base font-semibold leading-snug">
+                <span className="block">{product.insteadOf} <s dir="ltr" className="inline-block font-medium text-white/80">{OLD_PRICES[selected.id]} DH</s></span>
+                <span className="block">{selectedId === 'offre-2' ? product.deal : product.capsules}</span>
               </span>
-            </p>
+            </div>
           </div>
         </div>
 
